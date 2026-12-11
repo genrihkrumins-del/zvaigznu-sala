@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a3d7a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zvaigžņu sala">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Zvaigžņu sala</title>
+<meta name="claude:search" content="A learning adventure game for a second-grader: an island map where each island is one school week, with short lessons in maths, Latvian, English and science, a boss battle each week and a daily column-arithmetic warm-up. The child earns coins and gems, grows a pet from an egg, dresses up an avatar, keeps a day streak and opens chests; coins are exchanged for real-life rewards that a parent sets up and approves behind a PIN. Bright ocean-and-sand cartoon look, Latvian interface with optional Russian captions. Similar to a gamified homework app or a kids' learning RPG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sea:#0a6fd1;--deep:#0a3d7a;--sand:#ffe08a;--coral:#ff5d73;--gold:#ffc21a;--gem:#36d6ff;--ok:#16b97c;--bad:#ff4f5e;--ink:#1d2340;--soft:#5b6380;--card:#fff;--r:22px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font:16px/1.45 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--deep);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+input{font:inherit;font-size:16px}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+.ru{display:block;font-size:.72em;font-weight:600;opacity:.75;line-height:1.2}
+.noru .ru{display:none}
+#app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;position:relative}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:var(--deep);color:#fff}
+.ava{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:28px;flex:none;position:relative}
+.lvl{flex:1;display:flex;flex-direction:column;gap:3px}
+.lvl b,.lvl .small{font-size:14px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xpbar{height:9px;border-radius:9px;background:#ffffff2a;overflow:hidden}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#7cf29c,#36d6ff);border-radius:9px}
+.chip{display:flex;align-items:center;gap:4px;background:#ffffff1c;border-radius:99px;padding:5px 10px 5px 6px;font-weight:900;font-size:15px;min-height:36px}
+.coin{display:inline-block;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b0,#ffc21a 45%,#d48a00);box-shadow:inset 0 0 0 2px #b97400;flex:none;vertical-align:-4px}
+.gem{display:inline-block;width:18px;height:18px;background:linear-gradient(135deg,#bff4ff,#36d6ff 50%,#1a7fd6);clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%);flex:none;vertical-align:-3px}
+.fire{font-size:18px}
+/* views */
+main{flex:1;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.view{display:none}.view.on{display:block}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px #0003;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 2px;border-radius:16px;font-weight:900;font-size:13px;color:var(--soft);min-height:56px}
+.nav button .e{font-size:26px;line-height:1.1}
+.nav button.on{background:#e7f1ff;color:var(--sea)}
+.nav .dot{position:absolute;margin-left:22px;margin-top:-2px;width:12px;height:12px;border-radius:50%;background:var(--coral)}
+/* map */
+.map{background:var(--sea);min-height:100vh;position:relative;overflow:hidden;padding:14px 12px 30px}
+.skin-snow .map{background:linear-gradient(#8ec5ff,#dff0ff)}
+.skin-space .map{background:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 51%) 0 0/120px 120px,radial-gradient(1.5px 1.5px at 70% 70%,#fff 50%,transparent 51%) 0 0/90px 90px,linear-gradient(#120a3a,#2b1470)}
+.skin-candy .map{background:repeating-linear-gradient(45deg,#ffb3d1 0 26px,#ffc9de 26px 52px)}
+.skin-jungle .map{background:radial-gradient(circle at 10% 20%,#2f9e44 0 40px,transparent 41px) 0 0/160px 160px,linear-gradient(#167a3a,#0e5a2a)}
+.waves{background:radial-gradient(14px 6px at 50% 100%,#ffffff26 98%,transparent) 0 0/46px 22px}
+.today{background:#fff;border-radius:var(--r);padding:14px;display:grid;gap:10px;box-shadow:0 6px 0 #0002;margin-bottom:16px}
+.today h2{font-size:24px}
+.trow{display:flex;gap:10px;flex-wrap:wrap}
+.tbtn{flex:1 1 150px;border-radius:18px;padding:10px 12px;font-weight:900;display:flex;align-items:center;gap:10px;text-align:left;min-height:62px;box-shadow:0 4px 0 #0002}
+.tbtn .e{font-size:30px}
+.tbtn.warm{background:#fff1c7;color:#6b4a00}
+.tbtn.chest{background:#ffe1f0;color:#7a1640}
+.tbtn.chest.ready{background:linear-gradient(135deg,#ffd166,#ff8fab);color:#4a0d25;animation:pulse 1.4s infinite}
+.tbtn[disabled]{opacity:.55;animation:none}
+@keyframes pulse{50%{transform:scale(1.03)}}
+.island{position:relative;border-radius:34px;margin:0 0 26px;padding:16px 12px 18px;box-shadow:0 8px 0 #0003}
+.island .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.island .hd .e{font-size:40px}
+.island h2{font-size:26px}
+.island .dates{font-weight:800;font-size:14px;opacity:.8}
+.island.lock{filter:grayscale(.7) brightness(.9)}
+.path{position:relative}
+.path svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.node{position:relative;height:88px}
+.node button{position:absolute;top:8px;transform:translateX(-50%);width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#fff;box-shadow:0 6px 0 #0003,inset 0 -5px 0 #0001}
+.node.boss button{width:88px;height:88px;top:0;font-size:42px;background:#ffeaa0}
+.node .st{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font-size:13px;letter-spacing:-1px;white-space:nowrap;background:#fff;border-radius:99px;padding:0 6px;line-height:18px;color:#d99a00}
+.node .lab{position:absolute;top:22px;font-weight:900;font-size:13px;line-height:1.15;max-width:42%;color:#1d2340;background:#ffffffd9;border-radius:10px;padding:3px 7px}
+.node.cur button{outline:5px solid #fff;animation:bob 1.6s infinite}
+.node.lockn button{background:#dfe4ef;color:#8a91a8;font-size:24px}
+.node.done button{background:#c9f7e2}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-5px)}}
+.me{position:absolute;top:-16px;font-size:28px;z-index:2;transform:translateX(-50%)}
+.soon{background:#ffffff26;color:#fff;border:3px dashed #ffffff80;border-radius:30px;padding:18px;text-align:center;font-weight:800}
+/* panels */
+.pane{padding:16px 14px}
+.card{background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 6px 0 #0002;margin-bottom:14px}
+.card h2{font-size:24px;margin-bottom:8px}
+.card h3{font-size:19px;margin:6px 0}
+.sec{color:#fff;font-size:26px;margin:6px 4px 10px}
+.btn{background:var(--sea);color:#fff;border-radius:16px;padding:12px 16px;font-weight:900;font-size:18px;min-height:52px;box-shadow:0 5px 0 #0a3d7a;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0a3d7a}
+.btn.y{background:var(--gold);color:#4a3000;box-shadow:0 5px 0 #b88600}
+.btn.g{background:var(--ok);box-shadow:0 5px 0 #0c7a51}
+.btn.r{background:var(--bad);box-shadow:0 5px 0 #b3202d}
+.btn.w{background:#eef2fb;color:var(--ink);box-shadow:0 5px 0 #c9d1e6}
+.btn[disabled]{opacity:.45}
+.btn.sm{font-size:15px;padding:8px 12px;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.item{border:3px solid #e8ecf6;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;font-weight:800}
+.item .e{font-size:40px;line-height:1.1}
+.item .p{display:flex;gap:4px;align-items:center;font-weight:900}
+.item.own{border-color:var(--ok)}
+.item.use{border-color:var(--sea);background:#e7f1ff}
+.req{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:2px solid #eef1f8}
+.req .e{font-size:28px}
+.req .s{margin-left:auto;font-size:13px;font-weight:900;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.s.wait{background:#fff1c7;color:#7a5200}.s.given{background:#c9f7e2;color:#0b6b45}.s.no{background:#ffe0e3;color:#a3152a}
+.bar{height:14px;border-radius:9px;background:#eef1f8;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px}
+.srow{display:grid;grid-template-columns:7.5em 1fr 3em;gap:8px;align-items:center;font-weight:800;font-size:14px;margin:6px 0}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.ach div{border-radius:16px;background:#f3f5fb;padding:8px 4px;text-align:center;font-size:12px;font-weight:800;line-height:1.15}
+.ach div .e{font-size:30px;display:block;filter:grayscale(1);opacity:.35}
+.ach div.got{background:#fff4cc}.ach div.got .e{filter:none;opacity:1}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{width:52px;height:52px;border-radius:16px;font-size:30px;background:#f3f5fb}
+.pick button.on{outline:4px solid var(--sea)}
+.sw{width:44px!important;height:44px!important;border-radius:50%!important}
+.fld{width:100%;padding:12px;border-radius:14px;border:3px solid #dfe4ef}
+/* frames */
+.fr{padding:4px;border-radius:50%;display:inline-grid}
+.fr-gold{background:linear-gradient(135deg,#fff3a0,#e0a400)}
+.fr-ice{background:linear-gradient(135deg,#e0fbff,#5ac8fa,#e0fbff)}
+.fr-fire{background:conic-gradient(#ff3d00,#ffc400,#ff3d00,#ff8a00,#ff3d00)}
+.fr-rainbow{background:conic-gradient(red,orange,yellow,lime,cyan,blue,violet,red)}
+.fr-galaxy{background:conic-gradient(#3a0ca3,#f72585,#4cc9f0,#3a0ca3)}
+/* pet */
+.petbox{background:linear-gradient(#bfe6ff,#e9f7ff 60%,#bde8a5 61%,#8fd37a);border-radius:var(--r);height:300px;position:relative;display:grid;place-items:center;overflow:hidden;box-shadow:0 6px 0 #0002;margin-bottom:14px}
+.pet{position:relative;line-height:1;animation:breathe 2.4s infinite;text-align:center}
+.pet .acc{position:absolute;left:50%;transform:translateX(-50%);top:-.42em;font-size:.45em}
+@keyframes breathe{50%{transform:scale(1.05) translateY(-4px)}}
+.bubble{position:absolute;top:14px;left:14px;right:14px;background:#fff;border-radius:18px;padding:8px 12px;font-weight:800;text-align:center;font-size:15px}
+.petname{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#fff;border-radius:99px;padding:3px 14px;font-weight:900}
+/* lesson */
+.play{position:fixed;inset:0;z-index:50;background:#f4f7ff;display:none;flex-direction:column;overflow:auto}
+.play.on{display:flex}
+.phd{display:flex;gap:10px;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;max-width:560px;width:100%;margin:0 auto}
+.x{width:46px;height:46px;border-radius:14px;background:#e3e8f5;font-size:22px;font-weight:900;flex:none}
+.prog{flex:1;height:16px;border-radius:9px;background:#dfe4ef;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:9px;transition:width .3s}
+.combo{font-weight:900;color:#ff6a00;min-width:3.2em;text-align:right}
+.pbody{max-width:560px;width:100%;margin:0 auto;padding:6px 14px 20px;flex:1;display:flex;flex-direction:column;gap:12px}
+.boss{display:flex;align-items:center;gap:10px;background:#2b1a4a;color:#fff;border-radius:18px;padding:8px 12px}
+.boss .e{font-size:44px;line-height:1}
+.boss.hit .e{animation:shake .35s}
+.hp{display:flex;gap:3px;flex-wrap:wrap}
+.hp i{width:16px;height:16px;border-radius:4px;background:#ff4f5e}
+.hp i.off{background:#ffffff30}
+@keyframes shake{25%{transform:translateX(-6px) rotate(-8deg)}75%{transform:translateX(6px) rotate(8deg)}}
+.qcard{background:#fff;border-radius:26px;padding:16px;text-align:center;box-shadow:0 6px 0 #0001}
+.qt{font-weight:900;font-size:20px;line-height:1.25}
+.qt .ru{margin-top:2px}
+.pic{font-size:78px;line-height:1.15;margin:8px 0 0}
+.pic svg{width:min(240px,70vw);height:auto}
+.big{font-family:"Baloo 2",sans-serif;font-size:clamp(34px,10vw,48px);font-weight:800;line-height:1.1;margin:8px 0 0;font-variant-numeric:tabular-nums}
+.say{background:#efe9ff;color:#5a3fd1;border-radius:99px;padding:6px 14px;font-weight:900;margin-top:8px;min-height:44px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
+.opt{background:#fff;border:4px solid #dfe4ef;border-radius:20px;padding:12px;font-weight:900;font-size:21px;min-height:64px;box-shadow:0 5px 0 #dfe4ef}
+.opt.emo{font-size:46px}
+.opt.ok{border-color:var(--ok);background:#dcfbea;box-shadow:0 5px 0 #8fe3be}
+.opt.bad{border-color:var(--bad);background:#ffe5e8;box-shadow:0 5px 0 #ffb3ba;animation:shake .35s}
+.ans{font-family:"Baloo 2",sans-serif;font-size:44px;font-weight:800;min-height:64px;border:4px dashed #b9c3df;border-radius:18px;display:flex;justify-content:center;align-items:center;gap:6px;background:#fff}
+.ans.ok{border:4px solid var(--ok);background:#dcfbea}.ans.bad{border:4px solid var(--bad);background:#ffe5e8}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{background:#fff;border-radius:18px;min-height:58px;font-size:28px;font-weight:900;box-shadow:0 5px 0 #d5dcec}
+.pad button:active{transform:translateY(3px);box-shadow:0 2px 0 #d5dcec}
+.pad .okb{background:var(--ok);color:#fff;box-shadow:0 5px 0 #0c7a51}
+.col{display:inline-grid;grid-template-columns:repeat(3,1.05em);font-family:"Baloo 2",sans-serif;font-size:clamp(56px,16vw,78px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;text-align:center;margin:0 auto}
+.col .cr{font-size:.36em;color:#e08a00;height:1.2em;line-height:1.2em;font-family:Nunito,sans-serif;font-weight:900}
+.col .sg{color:var(--coral)}
+.col .ln{grid-column:1/4;border-top:6px solid var(--ink);margin:2px 0 6px;border-radius:3px}
+.col .bx{border:4px dashed #b9c3df;border-radius:14px;height:1.1em;line-height:1em;margin:0 .04em}
+.col .bx.act{border:4px solid var(--sea);background:#e7f1ff}
+.col .bx.ok{border:4px solid var(--ok);background:#dcfbea}
+.col .bx.bad{border:4px solid var(--bad);background:#ffe5e8}
+.col .strk{text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:4px;color:#99a}
+.hint{background:#fff3c4;color:#4b3c00;border-radius:16px;padding:10px 12px;font-weight:800;text-align:left}
+.fb{font-weight:900;font-size:22px;text-align:center;min-height:1.4em}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.res{text-align:center;display:grid;gap:12px;padding-top:10px}
+.res .stars{font-size:58px;letter-spacing:4px}
+.res .stars span{filter:grayscale(1);opacity:.3}.res .stars span.on{filter:none;opacity:1}
+.gain{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.gain div{background:#fff;border-radius:18px;padding:10px 16px;font-weight:900;font-size:22px;display:flex;align-items:center;gap:6px;box-shadow:0 4px 0 #0001}
+.small{font-size:14px;color:var(--soft);font-weight:700}
+/* modal & toast */
+.modal{position:fixed;inset:0;z-index:80;background:#0a1a3acc;display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.mbox{background:#fff;border-radius:26px;padding:20px;max-width:420px;width:100%;text-align:center;display:grid;gap:12px;max-height:90vh;overflow:auto}
+.mbox .e{font-size:72px;line-height:1.1}
+.chestA{animation:shake .4s 3}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translate(-50%,-300%);opacity:0;z-index:90;background:#fff;border-radius:18px;padding:10px 16px;font-weight:900;box-shadow:0 8px 24px #0004;transition:transform .35s,opacity .35s;display:flex;gap:10px;align-items:center;max-width:92vw}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast .e{font-size:30px}
+.cf{position:fixed;top:-20px;width:10px;height:14px;z-index:95;pointer-events:none;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+/* parent */
+.par .card{color:var(--ink)}
+.prow{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:2px solid #eef1f8;flex-wrap:wrap}
+.prow input.e{width:56px;text-align:center;font-size:24px}
+.prow input.n{flex:1 1 90px}
+.prow input.p{width:80px}
+.prow input{padding:8px;border-radius:12px;border:2px solid #dfe4ef}
+.pinpad{display:flex;justify-content:center;gap:10px;font-size:30px;margin:6px 0}
+.pinpad i{width:20px;height:20px;border-radius:50%;border:3px solid var(--sea)}
+.pinpad i.f{background:var(--sea)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="skin-sea">
+<div id="app">
+  <header class="top" id="top"></header>
+  <main>
+    <section class="view on" id="v-map"></section>
+    <section class="view" id="v-pet"></section>
+    <section class="view" id="v-shop"></section>
+    <section class="view" id="v-me"></section>
+    <section class="view par" id="v-parent"></section>
+  </main>
+  <nav class="nav" id="nav">
+    <button data-v="map" class="on"><span class="e">🗺️</span>Karte</button>
+    <button data-v="pet"><span class="e" id="navPet">🥚</span>Draugs</button>
+    <button data-v="shop"><span class="e">🛍️</span>Veikals</button>
+    <button data-v="me"><span class="e">⭐</span>Es</button>
+  </nav>
+</div>
+<div class="play" id="play"></div>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const T=(lv,ru)=>`<span class="lv">${lv}</span>${ru?`<span class="ru">${ru}</span>`:''}`;
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>ymd(new Date());
+const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return ymd(d)};
+const C=n=>`<span class="coin"></span>${n}`;
+const G=n=>`<span class="gem"></span>${n}`;
+const M='−';
+
+/* ---------- state ---------- */
+const KEY='zvaigznu_sala_v1';
+const DEF=()=>({v:1,ts:0,ru:true,nick:'',face:'🦊',bg:'#ff9f1c',frame:'',skin:'sea',own:['sea'],acc:'',
+  coins:0,held:0,gems:5,xp:0,earned:0,
+  streak:{n:0,last:''},day:{d:'',coins:0,lessons:0,chest:false,warm:false},
+  done:{},boss:{},st:{},colOk:0,enOk:0,maxCombo:0,ach:[],
+  pet:{kind:'',name:'',xp:0,fed:''},
+  parent:{pin:'',limit:50,open:false,rewards:[
+    {id:'r1',e:'📺',n:'30 min multfilmas',p:40},
+    {id:'r2',e:'🍦',n:'Saldējums',p:60},
+    {id:'r3',e:'🎮',n:'20 min spēles telefonā',p:50},
+    {id:'r4',e:'🍕',n:'Es izvēlos vakariņas',p:120},
+    {id:'r5',e:'🎬',n:'Kino ar mammu',p:300},
+    {id:'r6',e:'🧸',n:'Mīkstā rotaļlieta',p:500}]},
+  req:[],bonus:[]});
+let S=DEF();
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(DEF(),JSON.parse(raw))}catch(e){}
+let db=null,uid=null,cloudT=0;
+function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(db&&uid){clearTimeout(cloudT);cloudT=setTimeout(()=>{db.doc('data/users/'+uid+'/game').set({ts:S.ts,s:JSON.stringify(S)}).catch(()=>{})},1500)}}
+function newDay(){const t=today();if(S.day.d!==t)S.day={d:t,coins:0,lessons:0,chest:false,warm:false}}
+newDay();
+
+/* ---------- subjects & content ---------- */
+const SUB={mat:{lv:'Matemātika',ru:'Математика',c:'#ff9f1c',e:'🔢'},lv:{lv:'Latviešu valoda',ru:'Латышский',c:'#ef476f',e:'📝'},en:{lv:'Angļu valoda',ru:'Английский',c:'#7b5cff',e:'🔤'},daba:{lv:'Dabaszinības',ru:'Природоведение',c:'#06b67a',e:'🌱'},soc:{lv:'Sociālās zinības',ru:'Соц. науки',c:'#118ab2',e:'🏙️'}};
+
+const ch=(q,ru,o,pic,extra)=>Object.assign({t:'ch',q,ru,o,pic:pic||''},extra||{});
+const nm=(q,ru,a,pic,unit)=>({t:'num',q,ru,a,pic:pic||'',unit:unit||''});
+const bank=(arr,n)=>shuf(arr).slice(0,n).map(f=>typeof f==='function'?f():Object.assign({},f));
+const many=(fn,n)=>Array.from({length:n},fn);
+const mix=(...parts)=>shuf(parts.flat());
+
+/* math */
+function colAdd(){let a,b;do{a=rnd(14,78);b=rnd(12,85)}while((a%10)+(b%10)<10||a+b>99||a%10===0||b%10===0);return{t:'col',a,b,op:'+'}}
+function colSub(){let a,b;do{a=rnd(31,98);b=rnd(12,a-10)}while(a%10>=b%10||a-b<10);return{t:'col',a,b,op:M}}
+const colMix=()=>Math.random()<.5?colAdd():colSub();
+function mental(){const k=rnd(0,3);let a,b,op;
+  if(k===0){a=rnd(21,89);b=rnd(3,9);op='+';if((a%10)+b<10)a+=10-(a%10);if(a+b>99)a-=20}
+  else if(k===1){a=rnd(21,95);b=rnd(3,9);op=M;if(a%10>=b)a=a-(a%10)+rnd(0,b-1)}
+  else if(k===2){a=rnd(1,6)*10+rnd(0,9);b=rnd(1,3)*10;op=Math.random()<.5?'+':M;if(op==='+'&&a+b>99)op=M}
+  else{a=rnd(4,9)*10;b=rnd(11,39);op=M}
+  if(op===M&&b>a)[a,b]=[b,a];
+  return nm(`${a} ${op} ${b} = ?`,'',op==='+'?a+b:a-b)}
+function length(){const k=rnd(1,9),j=rnd(1,9);return pick([
+  ()=>nm(`${k} dm = ? cm`,'',k*10),()=>nm(`${k} m = ? dm`,'',k*10),()=>nm('1 m = ? cm','',100),
+  ()=>nm(`${k*10} cm = ? dm`,'',k),()=>nm(`${k} dm ${j} cm = ? cm`,'',k*10+j),
+  ()=>nm(`Lente ir ${k+2} dm gara. Cik tas ir centimetros?`,`Лента длиной ${k+2} дм. Сколько это сантиметров?`,(k+2)*10,'🎀','cm')])()}
+function clockSVG(h,m){const ha=((h%12)+m/60)*30,ma=m*6;let n='';for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;n+=`<text x="${60+40*Math.sin(a)}" y="${64-40*Math.cos(a)}" text-anchor="middle" font-size="12" font-weight="900" fill="#1d2340">${i}</text>`}
+  return `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#fff" stroke="#ff5d73" stroke-width="6"/>${n}<line x1="60" y1="60" x2="${60+26*Math.sin(ha*Math.PI/180)}" y2="${60-26*Math.cos(ha*Math.PI/180)}" stroke="#1d2340" stroke-width="7" stroke-linecap="round"/><line x1="60" y1="60" x2="${60+40*Math.sin(ma*Math.PI/180)}" y2="${60-40*Math.cos(ma*Math.PI/180)}" stroke="#0a6fd1" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="60" r="5" fill="#1d2340"/></svg>`}
+const hm=(h,m)=>`${h}:${String(m).padStart(2,'0')}`;
+function clock(){const h=rnd(1,12),m=pick([0,30,15,45,0,30]);const right=hm(h,m);const set=new Set([right]);
+  const cand=shuf([hm(h%12+1,m),hm(h===1?12:h-1,m),hm(h,(m+30)%60),hm(Math.max(1,Math.min(12,m/5||12)),h*5%60)]);
+  for(const c of cand){if(set.size<4)set.add(c)}
+  return ch('Cik ir pulkstenis?','Который час?',[...set],clockSVG(h,m))}
+const DAYS=['pirmdiena','otrdiena','trešdiena','ceturtdiena','piektdiena','sestdiena','svētdiena'];
+const MON=['janvāris','februāris','marts','aprīlis','maijs','jūnijs','jūlijs','augusts','septembris','oktobris','novembris','decembris'];
+const near=(arr,i,right)=>shuf(arr.filter(x=>x!==right)).slice(0,2);
+function calendar(){return pick([
+  ()=>{const i=rnd(0,5);return ch(`Kura diena nāk pēc dienas „${DAYS[i]}”?`,'Какой день идёт после?',[DAYS[i+1],...near(DAYS,i,DAYS[i+1])],'📅')},
+  ()=>{const i=rnd(1,6);return ch(`Kura diena ir pirms dienas „${DAYS[i]}”?`,'Какой день перед?',[DAYS[i-1],...near(DAYS,i,DAYS[i-1])],'📅')},
+  ()=>{const i=rnd(0,10);return ch(`Kurš mēnesis nāk pēc mēneša „${MON[i]}”?`,'Какой месяц идёт после?',[MON[i+1],...near(MON,i,MON[i+1])],'🗓️')},
+  ()=>nm('Cik dienu ir nedēļā?','Сколько дней в неделе?',7,'📅'),
+  ()=>nm('Cik mēnešu ir gadā?','Сколько месяцев в году?',12,'🗓️'),
+  ()=>nm('1 stunda = ? minūtes','1 час = ? минут',60,'⏰'),
+  ()=>nm('1 diennakts = ? stundas','1 сутки = ? часа',24,'🌗'),
+  ()=>nm('Cik dienu ir janvārī?','Сколько дней в январе?',31,'❄️'),
+  ()=>ch('Kurā mēnesī ir Ziemassvētki?','В каком месяце Рождество?',['decembrī','janvārī','jūlijā'],'🎄'),
+  ()=>ch('Kurā gadalaikā ir janvāris?','В какое время года январь?',['ziemā','vasarā','rudenī'],'⛄'),
+  ()=>ch('Kurš mēnesis ir gadā pirmais?','Какой месяц первый в году?',['janvāris','decembris','marts'],'🎉')])()}
+function timecalc(){return pick([
+  ()=>{const s=rnd(8,18),d=rnd(1,3);return ch(`Filma sākas plkst. ${s}:00 un ilgst ${d} ${d===1?'stundu':'stundas'}. Kad tā beigsies?`,`Фильм начинается в ${s}:00 и длится ${d} ч. Когда закончится?`,[`${s+d}:00`,`${s+d+1}:00`,`${s-d}:00`],'🎬')},
+  ()=>{const s=rnd(8,12),d=pick([20,30,40]);return ch(`Stunda sākas plkst. ${s}:00 un ilgst ${d} minūtes. Kad tā beigsies?`,`Урок начинается в ${s}:00 и длится ${d} мин. Когда закончится?`,[`${s}:${d}`,`${s+1}:${d}`,`${s}:0${d/10}`],'🔔')},
+  ()=>nm('Cik minūšu ir pusstundā?','Сколько минут в получасе?',30,'⏱️'),
+  ()=>nm('Cik minūšu ir ceturtdaļstundā?','Сколько минут в четверти часа?',15,'⏱️'),
+  ()=>{const a=rnd(2,5),b=rnd(1,3);return nm(`Pulkstenis ir ${a}:00. Cik būs pēc ${b} ${b===1?'stundas':'stundām'}? (stundas)`,`Сейчас ${a}:00. Сколько будет через ${b} ч? (часы)`,a+b,'⏰')}])()}
+function expr(){const k=rnd(0,3);let a,b,c,s,v;
+  if(k===0){b=rnd(3,20);c=rnd(3,20);a=rnd(b+c+5,90);s=`${a} ${M} (${b} + ${c})`;v=a-b-c}
+  else if(k===1){a=rnd(30,80);b=rnd(5,25);c=rnd(5,99-(a-b));s=`(${a} ${M} ${b}) + ${c}`;v=a-b+c}
+  else if(k===2){a=rnd(10,50);b=rnd(5,40);c=rnd(5,a+b-5);s=`${a} + ${b} ${M} ${c}`;v=a+b-c}
+  else{b=rnd(15,40);c=rnd(3,b-5);a=rnd(b-c+5,90);s=`${a} ${M} (${b} ${M} ${c})`;v=a-(b-c)}
+  return nm(`${s} = ?`,'Сначала скобки!',v)}
+const SH={trijstūris:'<polygon points="60,12 110,104 10,104" fill="#ffd166" stroke="#1d2340" stroke-width="5"/>',kvadrāts:'<rect x="18" y="18" width="84" height="84" fill="#7cf29c" stroke="#1d2340" stroke-width="5"/>',taisnstūris:'<rect x="6" y="32" width="108" height="56" fill="#9bd0ff" stroke="#1d2340" stroke-width="5"/>',aplis:'<circle cx="60" cy="60" r="48" fill="#ffb3d1" stroke="#1d2340" stroke-width="5"/>',piecstūris:'<polygon points="60,10 110,48 91,106 29,106 10,48" fill="#c9b6ff" stroke="#1d2340" stroke-width="5"/>'};
+const shSvg=k=>`<svg viewBox="0 0 120 120">${SH[k]}</svg>`;
+function shapes(){const ks=Object.keys(SH);const k=pick(ks);return pick([
+  ()=>ch('Kā sauc šo figūru?','Как называется фигура?',[k,...shuf(ks.filter(x=>x!==k)).slice(0,3)],shSvg(k)),
+  ()=>{const m={trijstūris:3,kvadrāts:4,taisnstūris:4,piecstūris:5};const kk=pick(Object.keys(m));return nm('Cik stūru ir šai figūrai?','Сколько углов у фигуры?',m[kk],shSvg(kk))}])()}
+function perim(){return pick([
+  ()=>{const a=rnd(3,9),b=rnd(2,6);return nm('Aprēķini taisnstūra perimetru.','Найди периметр прямоугольника.',2*(a+b),`<svg viewBox="0 0 160 110"><rect x="20" y="20" width="120" height="66" fill="#9bd0ff" stroke="#1d2340" stroke-width="4"/><text x="80" y="14" text-anchor="middle" font-size="15" font-weight="900">${a} cm</text><text x="146" y="58" font-size="15" font-weight="900">${b}</text><text x="80" y="104" text-anchor="middle" font-size="15" font-weight="900">${a} cm</text><text x="2" y="58" font-size="15" font-weight="900">${b}</text></svg>`,'cm')},
+  ()=>{const a=rnd(3,9),b=rnd(3,9),c=rnd(Math.abs(a-b)+1,Math.min(9,a+b-1));return nm('Aprēķini trijstūra perimetru.','Найди периметр треугольника.',a+b+c,`<svg viewBox="0 0 160 120"><polygon points="80,14 146,104 14,104" fill="#ffd166" stroke="#1d2340" stroke-width="4"/><text x="34" y="56" font-size="15" font-weight="900">${a} cm</text><text x="114" y="56" font-size="15" font-weight="900">${b} cm</text><text x="80" y="119" text-anchor="middle" font-size="15" font-weight="900">${c} cm</text></svg>`,'cm')},
+  ()=>{const a=rnd(2,9);return nm(`Kvadrāta mala ir ${a} cm. Kāds ir perimetrs?`,`Сторона квадрата ${a} см. Какой периметр?`,4*a,shSvg('kvadrāts'),'cm')}])()}
+function money(){return pick([
+  ()=>{const a=rnd(2,6)*5,b=rnd(2,8)*5;return nm(`Ābols maksā ${a} c, banāns ${b} c. Cik maksā abi kopā?`,`Яблоко ${a} ц, банан ${b} ц. Сколько вместе?`,a+b,'🍎🍌','c')},
+  ()=>{const p=rnd(3,18)*5;return nm(`Tev ir 1 € (100 c). Nopērc konfekti par ${p} c. Cik centu paliek?`,`У тебя 1 € (100 ц). Конфета стоит ${p} ц. Сколько осталось?`,100-p,'🍬','c')},
+  ()=>nm('1 € = ? centi','1 евро = ? центов',100,'💶')])()}
+
+/* latvian */
+const GEN=[['galds','v'],['māja','s'],['suns','v'],['kaķis','v'],['grāmata','s'],['skola','s'],['zieds','v'],['roka','s'],['sniegs','v'],['egle','s'],['zivs','s'],['acs','s'],['pele','s'],['brālis','v'],['mēness','v'],['ūdens','v'],['sirds','s'],['krēsls','v'],['puķe','s'],['koks','v']];
+const NUM=[['galdi','d'],['māja','v'],['suņi','d'],['grāmatas','d'],['zieds','v'],['bērni','d'],['puķes','d'],['koks','v'],['pele','v'],['kaķi','d'],['skolas','d'],['egle','v']];
+const NOUN=[['māja','skrien','zils'],['suns','lec','mazs'],['ābols','ēd','salds'],['grāmata','lasa','bieza'],['sniegs','krīt','balts'],['putns','dzied','skaļš']];
+function nouns(){return pick([
+  ()=>{const[w,g]=pick(GEN);return ch(`Kāda dzimte ir vārdam „${w}”?`,'Какого рода слово?',g==='v'?['vīriešu dzimte','sieviešu dzimte']:['sieviešu dzimte','vīriešu dzimte'],'',{keep:1})},
+  ()=>{const[w,n]=pick(NUM);return ch(`„${w}” – vienskaitlis vai daudzskaitlis?`,'Единственное или множественное число?',n==='v'?['vienskaitlis','daudzskaitlis']:['daudzskaitlis','vienskaitlis'],'',{keep:1})},
+  ()=>{const s=pick(NOUN);return ch('Atrodi lietvārdu (kas?)','Найди существительное (кто? что?)',s)}])()}
+const ADJ=[['sarkans','ābols','ēd'],['liels','lācis','guļ'],['silts','džemperis','adīt'],['garšīgs','pīrāgs','cep'],['jautrs','klauns','smejas'],['auksts','ledus','kūst']];
+const ANT=[['liels','mazs'],['silts','auksts'],['garš','īss'],['ātrs','lēns'],['diena','nakts'],['augsts','zems'],['smags','viegls'],['priecīgs','bēdīgs'],['jauns','vecs'],['tīrs','netīrs'],['gaišs','tumšs']];
+const SYN=[['skaists','jauks'],['bēdīgs','skumjš'],['runāt','teikt'],['draugs','biedrs'],['liels','milzīgs'],['ātri','žigli'],['iet','soļot'],['mazs','sīks'],['gudrs','prātīgs']];
+const DEM=[['māja','mājiņa'],['suns','sunītis'],['kaķis','kaķītis'],['putns','putniņš'],['roka','rociņa'],['zieds','ziediņš'],['galds','galdiņš'],['egle','eglīte'],['lācis','lācītis'],['zaķis','zaķītis']];
+function words(){return pick([
+  ()=>{const[a,b]=pick(ANT);const w=shuf(ANT.filter(p=>p[0]!==a)).slice(0,2).map(p=>p[1]);return ch(`Atrodi antonīmu (pretēju vārdu) vārdam „${a}”`,'Найди антоним (противоположное)',[b,...w])},
+  ()=>{const[a,b]=pick(SYN);const w=shuf(ANT.map(p=>p[1]).filter(x=>x!==b)).slice(0,2);return ch(`Atrodi sinonīmu (līdzīgas nozīmes vārdu) vārdam „${a}”`,'Найди синоним (похожее по смыслу)',[b,...w])},
+  ()=>{const[a,b]=pick(DEM);const w=shuf(DEM.filter(p=>p[0]!==a)).slice(0,1).map(p=>p[1]);return ch(`Kā saka mīļi (pamazināmi): „${a}” → ?`,'Уменьшительно-ласкательное слово',[b,a+(a.endsWith('s')?'i':'s'),...w])},
+  ()=>{const s=pick(ADJ);return ch('Atrodi īpašības vārdu (kāds?)','Найди прилагательное (какой?)',s)}])()}
+const VERB=[['lasa','grāmata','zila'],['skrien','ātrs','kāja'],['dzied','putns','skaļš'],['raksta','burts','glīts'],['lec','zaķis','balts'],['zīmē','zīmulis','krāsains'],['peld','zivs','slapjš'],['guļ','gulta','miegains'],['ēd','maize','garšīgs'],['spēlē','bumba','jautrs']];
+function verbs(){return pick([
+  ()=>{const s=pick(VERB);return ch('Atrodi darbības vārdu (ko dara?)','Найди глагол (что делает?)',s)},
+  ()=>{const s=pick(VERB);return ch('Atrodi darbības vārdu (ko dara?)','Найди глагол (что делает?)',s)},
+  ()=>ch('Uz kādu jautājumu atbild darbības vārds?','На какой вопрос отвечает глагол?',['ko dara?','kas?','kāds?']),
+  ()=>ch('Uz kādu jautājumu atbild lietvārds?','На какой вопрос отвечает существительное?',['kas?','ko dara?','kāds?']),
+  ()=>ch('Uz kādu jautājumu atbild īpašības vārds?','На какой вопрос отвечает прилагательное?',['kāds?','kas?','ko dara?'])])()}
+const TENSE=[['Anna','lasa','lasīja','lasīs','grāmatu'],['Kaķis','guļ','gulēja','gulēs','uz dīvāna'],['Bērni','spēlē','spēlēja','spēlēs','futbolu'],['Putns','dzied','dziedāja','dziedās','kokā'],['Tētis','brauc','brauca','brauks','uz darbu'],['Mamma','cep','cepa','cepīs','pīrāgu'],['Suns','rej','reja','ries','uz kaķi'],['Ārā','snieg','sniga','snigs',''],['Brālis','zīmē','zīmēja','zīmēs','māju']];
+const TN=['tagadnē','pagātnē','nākotnē'];
+function tenses(){return pick([
+  ()=>{const s=pick(TENSE),k=rnd(0,2);return ch(`„${s[0]} ${s[1+k]}${s[4]?' '+s[4]:''}.”<br>Kādā laikā ir darbības vārds „${s[1+k]}”?`,'В каком времени глагол?',[TN[k],...TN.filter((x,i)=>i!==k)],'',{keep:1})},
+  ()=>{const w=pick([['Vakar','pagātne'],['Rīt','nākotne'],['Šodien','tagadne'],['Pagājušajā vasarā','pagātne'],['Nākamnedēļ','nākotne'],['Tagad','tagadne']]);return ch(`„${w[0]}” – tā ir …`,'Это прошлое, настоящее или будущее?',[w[1],...['pagātne','tagadne','nākotne'].filter(x=>x!==w[1])],'⏳',{keep:1})}])()}
+const SENT=[['Cik tev ir gadu','?'],['Šodien līst lietus','.'],['Cik skaists sniegs','!'],['Kur ir mana soma','?'],['Uzmanies','!'],['Mēs ejam uz skolu','.'],['Vai tu nāksi ciemos','?'],['Urā, brīvdienas','!'],['Kaķis guļ uz palodzes','.'],['Kāpēc debesis ir zilas','?'],['Rīt būs sals','.'],['Cik garšīgs pīrāgs','!']];
+const KIND={'.':'stāstījuma','?':'jautājuma','!':'izsaukuma'};
+function sentences(){const[s,p]=pick(SENT);return pick([
+  ()=>ch(`„${s}…” – kāda pieturzīme jāliek beigās?`,'Какой знак поставить в конце?',[p,...['.','?','!'].filter(x=>x!==p)],'',{keep:1}),
+  ()=>ch(`„${s}${p}”<br>Kāds tas ir teikums?`,'Какое это предложение по цели?',[KIND[p]+' teikums',...Object.values(KIND).filter(x=>x!==KIND[p]).map(x=>x+' teikums')],'',{keep:1})])()}
+const CORE=[['Mazais kaķis guļ.','kaķis','guļ'],['Balts sniegs krīt.','sniegs','krīt'],['Putni dzied kokā.','Putni','dzied'],['Anna lasa grāmatu.','Anna','lasa'],['Vecais suns rej.','suns','rej'],['Bērni slido uz ledus.','Bērni','slido'],['Saule spīd.','Saule','spīd'],['Tētis cep pankūkas.','Tētis','cep']];
+function core(){const[s,sub,pr]=pick(CORE);const ws=s.replace('.','').split(' ');const other=ws.filter(w=>w!==sub&&w!==pr);
+  return Math.random()<.5?ch(`„${s}”<br>Atrodi teikuma priekšmetu (kas?)`,'Найди подлежащее (кто? что?)',[sub,pr,...other.slice(0,1)]):ch(`„${s}”<br>Atrodi izteicēju (ko dara?)`,'Найди сказуемое (что делает?)',[pr,sub,...other.slice(0,1)])}
+const ABR=[['piem.','piemēram'],['utt.','un tā tālāk'],['u.c.','un citi'],['plkst.','pulksten'],['lpp.','lappuse'],['g.','gads'],['nr.','numurs'],['min.','minūte'],['cm','centimetrs'],['kg','kilograms']];
+function abbr(){const[a,b]=pick(ABR);return ch(`Ko nozīmē saīsinājums „${a}”?`,'Что значит сокращение?',[b,...shuf(ABR.filter(x=>x[0]!==a)).slice(0,2).map(x=>x[1])])}
+
+/* english */
+const EN={
+ animals:[['cat','🐱'],['dog','🐶'],['cow','🐮'],['horse','🐴'],['pig','🐷'],['sheep','🐑'],['duck','🦆'],['rabbit','🐰'],['lion','🦁'],['monkey','🐵'],['elephant','🐘'],['bird','🐦'],['fish','🐟'],['frog','🐸'],['bear','🐻'],['tiger','🐯'],['mouse','🐭'],['chicken','🐔']],
+ family:[['mother','👩'],['father','👨'],['sister','👧'],['brother','👦'],['grandmother','👵'],['grandfather','👴'],['baby','👶']],
+ body:[['eye','👁️'],['ear','👂'],['nose','👃'],['mouth','👄'],['hand','✋'],['foot','🦶'],['leg','🦵'],['arm','💪'],['tooth','🦷'],['hair','💇']],
+ clothes:[['hat','👒'],['cap','🧢'],['T-shirt','👕'],['dress','👗'],['socks','🧦'],['shoes','👟'],['coat','🧥'],['scarf','🧣'],['gloves','🧤'],['trousers','👖'],['boots','👢'],['shorts','🩳']],
+ food:[['apple','🍎'],['banana','🍌'],['bread','🍞'],['milk','🥛'],['cheese','🧀'],['egg','🥚'],['cake','🍰'],['pizza','🍕'],['carrot','🥕'],['juice','🧃'],['ice cream','🍦'],['sandwich','🥪']]};
+const COL=[['red','#e63946'],['blue','#1d4ed8'],['green','#2a9d50'],['yellow','#ffd60a'],['orange','#ff8c1a'],['pink','#ff7eb6'],['purple','#8e44ad'],['brown','#8b5a2b'],['black','#111111'],['white','#ffffff'],['grey','#9a9a9a']];
+const NW=['one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+function vocab(set){const L=EN[set];const[w,e]=pick(L);const others=shuf(L.filter(x=>x[0]!==w)).slice(0,3);
+  return Math.random()<.55?ch('What is it?','Что это?',[w,...others.map(x=>x[0])],e,{say:w,lang:'en'}):ch(`Find: <b>${w}</b>`,'Найди картинку',[e,...others.map(x=>x[1])],'',{say:w,emo:1,lang:'en'})}
+function colours(){const[w,c]=pick(COL);return ch('What colour is it?','Какой это цвет?',[w,...shuf(COL.filter(x=>x[0]!==w)).slice(0,3).map(x=>x[0])],`<span style="display:inline-block;width:110px;height:110px;border-radius:50%;background:${c};border:4px solid #1d2340"></span>`,{say:w,lang:'en'})}
+function numbers(){const n=rnd(1,20),w=NW[n-1];const d=new Set([w]);for(const x of shuf([n+1,n-1,n+10,n-10,n+2].filter(x=>x>=1&&x<=20)))if(d.size<4)d.add(NW[x-1]);
+  return Math.random()<.5?ch('How do you say it?','Как сказать по-английски?',[...d],`<div class="big">${n}</div>`,{say:w,lang:'en'}):nm(`<b>${w}</b> = ?`,'Напиши цифрами',n,'')}
+const famQ=()=>pick([()=>vocab('family'),()=>vocab('family'),()=>ch("My mother's mother is my …",'Мамина мама – это моя…',['grandmother','sister','aunt'],'👵',{lang:'en'}),()=>ch("My father's son is my …",'Сын моего папы – мой…',['brother','grandfather','baby'],'👦',{lang:'en'})])();
+/* nature & social */
+const B={
+water:[ch('Ledus ir ūdens … stāvoklī.','Лёд – вода в … состоянии',['cietā','šķidrā','gāzveida'],'🧊'),ch('Tvaiks ir ūdens … stāvoklī.','Пар – вода в … состоянии',['gāzveida','cietā','šķidrā'],'♨️'),ch('Upē ūdens ir … stāvoklī.','В реке вода в … состоянии',['šķidrā','cietā','gāzveida'],'🏞️'),ch('Ar ko mēra temperatūru?','Чем измеряют температуру?',['ar termometru','ar lineālu','ar svariem'],'🌡️'),ch('Pie cik grādiem ūdens sasalst?','При скольких градусах вода замерзает?',['0 °C','10 °C','100 °C'],'❄️'),ch('Kas notiek ar ledu siltumā?','Что происходит со льдом в тепле?',['tas kūst','tas aug','tas sasalst'],'☀️'),ch('Kas rodas, ja ūdeni vāra?','Что получается, если воду кипятить?',['tvaiks','ledus','sniegs'],'🫖'),ch('Kas dod siltumu?','Что даёт тепло?',['krāsns','ledusskapis','sniegs'],'🔥'),ch('Kas ir enerģijas avots?','Что является источником энергии?',['saule','akmens','smiltis'],'☀️'),ch('Kas jāvelk ziemā, lai būtu silti?','Что надеть зимой, чтобы было тепло?',['silta jaka un cimdi','šorti','sandales'],'🧥'),ch('Kurš izkusīs, ja ienesīsim istabā?','Что растает, если занести в комнату?',['sniegavīrs','akmens','koks'],'⛄')],
+money:[ch('Kas veikalā pārdod preces?','Кто продаёт в магазине?',['pārdevējs','pircējs','ārsts'],'🏪'),ch('Kas veikalā preces pērk?','Кто покупает?',['pircējs','pārdevējs','šoferis'],'🛒'),ch('Kāda nauda ir Latvijā?','Какие деньги в Латвии?',['eiro','dolārs','rublis'],'💶'),...[['maize','🍞',1],['jauna spēle','🎮',0],['ūdens','💧',1],['saldējums','🍦',0],['silta jaka','🧥',1],['rotaļu lācis','🧸',0],['māja','🏠',1]].map(([w,e,n])=>ch(`${w}: vajadzība vai vēlme?`,'Потребность или желание?',n?['vajadzība','vēlme']:['vēlme','vajadzība'],e,{keep:1}))],
+day:[ch('Ko dara no rīta pirms skolas?','Что делают утром перед школой?',['tīra zobus un brokasto','iet gulēt','vakariņo'],'🪥'),ch('Kad mēs vakariņojam?','Когда мы ужинаем?',['vakarā','no rīta','pusdienlaikā'],'🍽️'),ch('Cik stundu bērnam vajag gulēt naktī?','Сколько часов ребёнку нужно спать?',['apmēram 10','2','20'],'😴'),ch('Kas ir dienas režīms?','Что такое режим дня?',['dienas plāns pa laikiem','spēle','grāmata'],'📋'),ch('Kad pilda mājasdarbus?','Когда делают домашку?',['pēc skolas, pirms spēlēm','naktī','skolas starpbrīdī'],'📚'),ch('„Vakar” – tā ir …','Это …',['pagātne','tagadne','nākotne'],'⏪',{keep:1}),ch('„Rīt” – tā ir …','Это …',['nākotne','pagātne','tagadne'],'⏩',{keep:1})],
+move:[ch('Lai atvērtu durvis uz sevi, tās …','Чтобы открыть дверь к себе, её …',['velk','stumj'],'🚪',{keep:1}),ch('Ratiņus veikalā parasti …','Тележку в магазине обычно …',['stumj','velk'],'🛒',{keep:1}),ch('Ragaviņas aiz auklas …','Санки за верёвку …',['velk','stumj'],'🛷',{keep:1}),ch('Kurš pārvietojas visātrāk?','Кто движется быстрее всех?',['lidmašīna','velosipēds','gliemezis'],'✈️'),ch('Kurš pārvietojas vislēnāk?','Кто медленнее всех?',['gliemezis','zirgs','auto'],'🐌'),ch('Ja bumbu pagrūž stiprāk, tā …','Если толкнуть мяч сильнее, он …',['ripo tālāk','uzreiz apstājas','nekustas'],'⚽'),ch('Kas ir pretēji „pa labi”?','Что противоположно «направо»?',['pa kreisi','uz augšu','uz priekšu'],'↔️'),ch('Kas ir pretēji „uz augšu”?','Что противоположно «вверх»?',['uz leju','pa labi','atpakaļ'],'↕️'),ch('Bumba ripo no kalna. Kurp tā kustas?','Мяч катится с горки. Куда?',['uz leju','uz augšu'],'⛰️',{keep:1})],
+fric:[ch('Kur ir slidenāk?','Где более скользко?',['uz ledus','uz smiltīm','uz asfalta'],'⛸️'),ch('Ko kaisa uz slidenas ietves?','Чем посыпают скользкий тротуар?',['smiltis','ūdeni','eļļu'],'🧂'),ch('Kāpēc uz ledus ir slidens?','Почему на льду скользко?',['berze ir maza','berze ir liela'],'🧊',{keep:1}),ch('Kur ragaviņas slīd vislabāk?','Где санки скользят лучше всего?',['pa sniegu','pa asfaltu','pa zāli'],'🛷'),ch('Kuru kasti vilkt ir vieglāk?','Какую коробку тянуть легче?',['tukšu','pilnu'],'📦',{keep:1}),ch('Kas palīdz ar velosipēdu apstāties?','Что помогает остановить велосипед?',['bremzes','zvaniņš','lukturis'],'🚲'),ch('Kāpēc zābakiem ir rievota zole?','Зачем у ботинок рифлёная подошва?',['lai neslīdētu','lai būtu skaisti','lai būtu vieglāki'],'👢'),ch('Kas brauc ātrāk?','Кто едет быстрее?',['vilciens','ritenis','gājējs'],'🚆')],
+rules:[ch('Ko nozīmē sarkanā gaisma luksoforā?','Что значит красный свет?',['stāvi un gaidi','ej','skrien'],'🚦'),ch('Kur drīkst šķērsot ielu?','Где можно переходить улицу?',['pa gājēju pāreju','jebkur','starp mašīnām'],'🦓'),ch('Kā uzvedas bibliotēkā?','Как вести себя в библиотеке?',['runā klusi','skaļi kliedz','skrien'],'📚'),ch('Ko dara ar papīrīti parkā?','Что делать с фантиком в парке?',['izmet atkritumu tvertnē','atstāj uz zemes','iemet dīķī'],'🗑️'),ch('Autobusā iekāpj vecs cilvēks. Ko dara?','В автобус вошёл пожилой человек. Что делать?',['piedāvā vietu','izliekas, ka neredz','noliek somu uz sēdekļa'],'🚌'),ch('Kura ir Latvijas galvaspilsēta?','Столица Латвии?',['Rīga','Liepāja','Daugavpils'],'🏙️'),ch('Kura upe tek caur Rīgu?','Какая река течёт через Ригу?',['Daugava','Gauja','Venta'],'🌊'),ch('Uz kuru numuru zvana nelaimē?','Куда звонить при беде?',['112','100','555'],'🚑'),ch('Kas jāvelk tumsā uz ielas?','Что надеть на улице в темноте?',['atstarotājs','saulesbrilles','cepure ar nagu'],'✨')]};
+
+/* ---------- weeks ---------- */
+const W=[
+ {id:'w1',from:'2026-12-14',to:'18. dec.',lv:'Sniegpārslu līcis',ru:'Залив снежинок',e:'❄️',boss:'⛄',bossN:'Sniega milzis',c:'#bfe3ff',L:[
+  ['w1a','mat','Saskaitīšana stabiņā','Сложение в столбик',()=>many(colAdd,8)],
+  ['w1b','mat','Atņemšana stabiņā','Вычитание в столбик',()=>many(colSub,8)],
+  ['w1c','lv','Lietvārds: dzimte un skaitlis','Сущ.: род и число',()=>many(nouns,8)],
+  ['w1d','en','Animals','Животные',()=>many(()=>vocab('animals'),8)],
+  ['w1e','daba','Ūdens un siltums','Вода и тепло',()=>bank(B.water,8)]]},
+ {id:'w2',from:'2026-12-21',to:'1. janv.',lv:'Ziemassvētku kalns',ru:'Рождественская гора (каникулы)',e:'🎄',boss:'🎅',bossN:'Rūķu karalis',c:'#ffd6d6',L:[
+  ['w2a','mat','Rēķini galvā līdz 100','Счёт в уме до 100',()=>many(mental,8)],
+  ['w2b','mat','Garums: cm, dm, m','Длина: см, дм, м',()=>many(length,8)],
+  ['w2c','lv','Sinonīmi, antonīmi, mīļvārdiņi','Синонимы, антонимы, уменьшит.',()=>many(words,8)],
+  ['w2d','en','Colours & numbers','Цвета и числа',()=>mix(many(colours,4),many(numbers,4))],
+  ['w2e','soc','Nauda, pircējs, pārdevējs','Деньги, покупатель, продавец',()=>mix(bank(B.money,5),many(money,3))]]},
+ {id:'w3',from:'2027-01-04',to:'8. janv.',lv:'Pulksteņu tornis',ru:'Башня часов',e:'🕰️',boss:'🦉',bossN:'Laika pūce',c:'#ffe9a8',L:[
+  ['w3a','mat','Pulkstenis','Часы',()=>many(clock,8)],
+  ['w3b','mat','Kalendārs','Календарь',()=>many(calendar,8)],
+  ['w3c','lv','Darbības vārds','Глагол',()=>many(verbs,8)],
+  ['w3d','en','Family','Семья',()=>many(famQ,8)],
+  ['w3e','soc','Mana diena un laiks','Мой день и время',()=>bank(B.day,7).concat([clock()])]]},
+ {id:'w4',from:'2027-01-11',to:'15. janv.',lv:'Laika upe',ru:'Река времени',e:'🌊',boss:'🐙',bossN:'Astoņkājis Ostis',c:'#b8f0e6',L:[
+  ['w4a','mat','Laika uzdevumi','Задачи на время',()=>mix(many(timecalc,6),many(clock,2))],
+  ['w4b','lv','Darbības vārda laiki','Времена глагола',()=>many(tenses,8)],
+  ['w4c','en','My body','Тело',()=>many(()=>vocab('body'),8)],
+  ['w4d','daba','Kustība: stumt un vilkt','Движение: толкать и тянуть',()=>bank(B.move,8)],
+  ['w4e','mat','Stabiņi: atkārtojums','Столбик: повторение',()=>many(colMix,8)]]},
+ {id:'w5',from:'2027-01-18',to:'22. janv.',lv:'Teikumu ala',ru:'Пещера предложений',e:'🦇',boss:'🐉',bossN:'Pūķis Punktiņš',c:'#e3d4ff',L:[
+  ['w5a','mat','Izteiksmes un iekavas','Выражения и скобки',()=>many(expr,8)],
+  ['w5b','lv','Teikumi: . ? !','Предложения: . ? !',()=>many(sentences,8)],
+  ['w5c','lv','Priekšmets un izteicējs','Подлежащее и сказуемое',()=>many(core,8)],
+  ['w5d','en','Clothes','Одежда',()=>many(()=>vocab('clothes'),8)],
+  ['w5e','daba','Berze un ātrums','Трение и скорость',()=>bank(B.fric,8)]]},
+ {id:'w6',from:'2027-01-25',to:'29. janv.',lv:'Figūru pils',ru:'Замок фигур',e:'🏰',boss:'🤖',bossN:'Robots Trīsstūris',c:'#ffd9b3',L:[
+  ['w6a','mat','Ģeometriskās figūras','Геометрические фигуры',()=>many(shapes,8)],
+  ['w6b','mat','Perimetrs','Периметр',()=>many(perim,8)],
+  ['w6c','lv','Saīsinājumi','Сокращения',()=>many(abbr,8)],
+  ['w6d','en','Food','Еда',()=>many(()=>vocab('food'),8)],
+  ['w6e','soc','Noteikumi un mana pilsēta','Правила и мой город',()=>bank(B.rules,8)]]}];
+const LES={};W.forEach((w,wi)=>w.L.forEach(l=>LES[l[0]]={id:l[0],s:l[1],lv:l[2],ru:l[3],g:l[4],w,wi}));
+const wkOpen=wi=>wi===0||S.parent.open||S.boss[W[wi-1].id]||today()>=W[wi].from;
+const bossOpen=w=>w.L.every(l=>S.done[l[0]]);
+
+/* ---------- levels, achievements ---------- */
+function lvl(){let x=S.xp,n=1,need=150;while(x>=need){x-=need;n++;need=150+50*(n-1)}return{n,x,need}}
+const TITLES=[['Iesācējs','Новичок'],['Zinātkārais','Любопытный'],['Pētnieks','Исследователь'],['Gudrinieks','Умник'],['Zvaigžņu mednieks','Охотник за звёздами'],['Salu varonis','Герой островов'],['Leģenda','Легенда']];
+const title=n=>TITLES[Math.min(Math.floor((n-1)/2),6)];
+const lessonsDone=()=>Object.keys(S.done).length;
+const ACH=[
+ ['first','👣','Pirmais solis','Первый шаг',()=>lessonsDone()>=1],
+ ['l10','📚','10 nodarbības','10 уроков',()=>lessonsDone()>=10],
+ ['s3','🔥','3 dienas pēc kārtas','3 дня подряд',()=>S.streak.n>=3],
+ ['s7','☄️','7 dienas pēc kārtas','7 дней подряд',()=>S.streak.n>=7],
+ ['col25','🧮','25 stabiņi','25 столбиков',()=>S.colOk>=25],
+ ['col100','🏅','Stabiņu meistars','Мастер столбика',()=>S.colOk>=100],
+ ['perf','💯','Bez kļūdām','Без ошибок',()=>Object.values(S.done).some(d=>d.st===3)],
+ ['boss1','⚔️','Uzvarēts boss','Победа над боссом',()=>Object.keys(S.boss).length>=1],
+ ['boss3','👑','3 bosi','3 босса',()=>Object.keys(S.boss).length>=3],
+ ['c100','🐷','Krājkasīte: 100','Копилка: 100',()=>S.earned>=100],
+ ['gift','🎁','Pirmā balva','Первая награда',()=>S.req.some(r=>r.s==='given')],
+ ['pet','🐣','Jauns draugs','Новый друг',()=>!!S.pet.kind],
+ ['en30','🇬🇧','English star','Звезда английского',()=>S.enOk>=30],
+ ['combo','⚡','Combo x8','Комбо x8',()=>S.maxCombo>=8]];
+function checkAch(){for(const a of ACH){if(!S.ach.includes(a[0])&&a[4]()){S.ach.push(a[0]);S.gems+=5;toast(a[1],`${a[2]}! +5 💎`,a[3])}}}
+
+/* ---------- economy ---------- */
+function addCoins(n){newDay();const room=Math.max(0,S.parent.limit-S.day.coins);const g=Math.min(n,room);S.coins+=g;S.day.coins+=g;S.earned+=g;return g}
+function stAdd(s,ok){const x=S.st[s]||(S.st[s]={ok:0,n:0});x.n++;if(ok)x.ok++}
+function streakTick(){const t=today();if(S.streak.last===t)return;S.streak.n=S.streak.last===yday()?S.streak.n+1:1;S.streak.last=t}
+
+/* ---------- sound / fx ---------- */
+let AC=null;function beep(f,d,type,v){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.value=v||.08;o.connect(g);g.connect(AC.destination);const t=AC.currentTime;g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)}catch(e){}}
+const sOk=()=>{beep(660,.12,'triangle');setTimeout(()=>beep(990,.18,'triangle'),90)};
+const sBad=()=>beep(180,.25,'sawtooth',.05);
+const sWin=()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.2,'triangle'),i*110));
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cs=['#ffc21a','#ff5d73','#36d6ff','#7cf29c','#c9b6ff'];for(let i=0;i<50;i++){const d=document.createElement('i');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=pick(cs);d.style.animationDelay=Math.random()*.6+'s';d.style.animationDuration=1.4+Math.random()+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+let toastT=0;function toast(e,lv,ru){const t=$('#toast');t.innerHTML=`<span class="e">${e}</span><div>${T(lv,ru)}</div>`;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
+function say(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='en-GB';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function modal(html){$('#mbox').innerHTML=html;$('#modal').classList.add('on')}
+const close=()=>$('#modal').classList.remove('on');
+
+/* ---------- avatar ---------- */
+const avaHTML=(size)=>{const a=`<span class="ava" style="background:${esc(S.bg)};width:${size}px;height:${size}px;font-size:${size*.6}px">${esc(S.face)}</span>`;return S.frame?`<span class="fr fr-${esc(S.frame)}">${a}</span>`:a};
+
+/* ---------- render: top ---------- */
+function renderTop(){const L=lvl(),t=title(L.n);
+  $('#top').innerHTML=`${avaHTML(44)}<div class="lvl"><b>${esc(S.nick||'Varonis')} · ${L.n}. līm.</b><div class="xpbar"><i style="width:${L.x/L.need*100}%"></i></div><span class="small" style="color:#cfe0ff;font-size:12px">${t[0]}${S.ru?' · '+t[1]:''}</span></div>
+  <div class="chip" title="Sērija"><span class="fire">🔥</span>${S.streak.last===today()||S.streak.last===yday()?S.streak.n:0}</div><div class="chip">${C(S.coins)}</div><div class="chip">${G(S.gems)}</div>`;
+  document.body.classList.toggle('noru',!S.ru);
+  document.body.className=document.body.className.replace(/skin-\w+/,'skin-'+S.skin);
+  $('#navPet').textContent=S.pet.kind||'🥚'}
+
+/* ---------- render: map ---------- */
+const XS=[50,74,56,28,40,62];
+function renderMap(){newDay();
+  let cur=null;
+  for(let wi=0;wi<W.length&&!cur;wi++){if(!wkOpen(wi))break;const w=W[wi];for(const l of w.L)if(!S.done[l[0]]){cur=l[0];break}if(!cur&&!S.boss[w.id])cur='boss-'+w.id}
+  const chestReady=!S.day.chest&&S.day.lessons>=2;
+  let h=`<div class="map waves"><div class="today"><h2>${T('Šodienas misija','Задание на сегодня')}</h2>
+  <div class="trow"><button class="tbtn warm" id="warm" ${S.day.warm?'disabled':''}><span class="e">🧮</span><span>${T(S.day.warm?'Iesildīšanās izdarīta!':'Iesildīšanās: 5 stabiņi','Разминка: 5 столбиков')}<span class="small"> ${S.day.warm?'✓':'+3 '+'🪙 +1 💎'}</span></span></button>
+  <button class="tbtn chest ${chestReady?'ready':''}" id="chest" ${S.day.chest?'disabled':''}><span class="e">${S.day.chest?'📭':'🎁'}</span><span>${T(S.day.chest?'Lāde atvērta':'Dienas lāde','Сундук дня')}<span class="small"> ${S.day.chest?'✓':Math.min(S.day.lessons,2)+'/2 '+(S.ru?'урока':'nodarb.')}</span></span></button></div>
+  <div class="small">${T(`Šodien nopelnīts ${S.day.coins}/${S.parent.limit} monētu`,`Сегодня монет: ${S.day.coins} из ${S.parent.limit}`)}</div></div>`;
+  W.forEach((w,wi)=>{const open=wkOpen(wi);const nodes=[...w.L.map(l=>({id:l[0],l})),{id:'boss-'+w.id,boss:1}];
+    const rows=nodes.length,H=rows*88;const pts=nodes.map((n,i)=>`${XS[i%6]},${i*88+44}`).join(' ');
+    h+=`<div class="island ${open?'':'lock'}" style="background:${w.c}"><div class="hd"><span class="e">${w.e}</span><div><h2>${T(w.lv,w.ru)}</h2><div class="dates">${wi+1}. nedēļa · ${esc(fmt(w.from))} – ${w.to}</div></div></div>
+    <div class="path" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#ffffffcc" stroke-width="8" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+    nodes.forEach((n,i)=>{const x=XS[i%6];const left=x>50;
+      if(n.boss){const ok=open&&bossOpen(w),won=S.boss[w.id];
+        h+=`<div class="node boss ${won?'done':ok?'':'lockn'} ${cur===n.id?'cur':''}"><button data-boss="${w.id}" aria-label="Boss" style="left:${x}%">${ok||won?w.boss:'🔒'}</button>${cur===n.id?`<span class="me" style="left:${x}%">${esc(S.face)}</span>`:''}<span class="lab" style="${left?'left:2%':'right:2%'}">${T((won?'✓ ':'')+w.bossN,'Босс недели')}</span></div>`}
+      else{const L=LES[n.id],d=S.done[n.id];
+        h+=`<div class="node ${d?'done':''} ${open?'':'lockn'} ${cur===n.id?'cur':''}"><button data-les="${n.id}" style="left:${x}%;${open&&!d?`background:#fff;border:5px solid ${SUB[L.s].c}`:''}" aria-label="${esc(L.lv)}">${open?SUB[L.s].e:'🔒'}</button>${d?`<span class="st" style="left:${x}%">${'★'.repeat(d.st)}${'☆'.repeat(3-d.st)}</span>`:''}${cur===n.id?`<span class="me" style="left:${x}%">${esc(S.face)}</span>`:''}<span class="lab" style="${left?'left:2%':'right:2%'}">${T(L.lv,L.ru)}</span></div>`}});
+    h+=`</div></div>`});
+  h+=`<div class="soon">🏝️ ${T('Jaunas salas parādīsies drīz!','Новые острова скоро появятся!')}</div></div>`;
+  $('#v-map').innerHTML=h;
+  const c=$('.node.cur');if(c&&!renderMap.did){renderMap.did=1;setTimeout(()=>c.scrollIntoView({block:'center'}),50)}}
+function fmt(d){const[y,m,dd]=d.split('-');return `${+dd}. ${['janv.','febr.','marts','apr.','maijs','jūn.','jūl.','aug.','sept.','okt.','nov.','dec.'][m-1]}`}
+
+/* ---------- lesson engine ---------- */
+let P=null;
+function startLesson(id){const L=LES[id];if(!wkOpen(L.wi))return toast('🔒','Šī sala vēl ir aizslēgta','Этот остров ещё закрыт');
+  P={kind:'les',id,L,qs:L.g(),i:0,ok:0,combo:0,max:0};openPlay()}
+function startBoss(wid){const wi=W.findIndex(w=>w.id===wid),w=W[wi];
+  if(!wkOpen(wi)||!bossOpen(w))return toast('🔒','Vispirms izej visas 5 nodarbības','Сначала пройди все 5 уроков');
+  const qs=shuf(w.L.flatMap(l=>shuf(l[4]()).slice(0,2).map(q=>(q.s=l[1],q))));P={kind:'boss',w,qs,i:0,ok:0,combo:0,max:0,hp:qs.length};openPlay()}
+function startWarm(){if(S.day.warm)return;P={kind:'warm',qs:many(colMix,5),i:0,ok:0,combo:0,max:0};openPlay()}
+function openPlay(){$('#play').classList.add('on');document.body.style.overflow='hidden';renderQ()}
+function quit(){$('#play').classList.remove('on');document.body.style.overflow='';P=null;renderAll()}
+function head(){const n=P.qs.length;
+  let h=`<div class="phd"><button class="x" id="quit" aria-label="Iziet">✕</button><div class="prog"><i style="width:${P.i/n*100}%"></i></div><span class="combo">${P.combo>=2?'⚡x'+P.combo:''}</span></div><div class="pbody">`;
+  if(P.kind==='boss'){h+=`<div class="boss" id="bossb"><span class="e">${P.w.boss}</span><div style="flex:1"><b>${esc(P.w.bossN)}</b><div class="hp">${Array.from({length:P.qs.length},(_,i)=>`<i class="${i<P.hp?'':'off'}"></i>`).join('')}</div></div></div>`}
+  else{const s=P.kind==='warm'?{lv:'Iesildīšanās',ru:'Разминка',e:'🧮'}:{lv:P.L.lv,ru:P.L.ru,e:SUB[P.L.s].e};h+=`<div class="small" style="text-align:center">${s.e} ${T(s.lv,s.ru)}</div>`}
+  return h}
+function renderQ(){const q=P.qs[P.i];P.q=q;P.tries=0;P.inp='';
+  let h=head()+`<div class="qcard">`;
+  if(q.t==='col'){h+=`<div class="qt">${T('Izrēķini stabiņā!','Посчитай в столбик!')}</div>${colHTML()}</div><div class="hint" id="hint" hidden></div><div class="fb" id="fb"></div>${padHTML()}`}
+  else if(q.t==='num'){h+=`<div class="qt">${q.q}${q.ru?`<span class="ru">${q.ru}</span>`:''}</div>${q.pic?`<div class="pic">${q.pic}</div>`:''}</div><div class="ans" id="ans">&nbsp;</div><div class="fb" id="fb"></div>${padHTML()}`}
+  else{if(!q._s){q._r=q.o[0];q.o=q.keep?q.o.slice().sort((a,b)=>a.localeCompare(b)):shuf(q.o);q._s=1}
+    h+=`<div class="qt">${q.q}${q.ru?`<span class="ru">${q.ru}</span>`:''}</div>${q.pic?`<div class="pic">${q.pic}</div>`:''}${q.say?`<button class="say" id="say">🔊 Listen</button>`:''}</div><div class="fb" id="fb"></div><div class="opts">${q.o.map((o,i)=>`<button class="opt ${q.emo?'emo':''}" data-o="${i}">${esc(o)}</button>`).join('')}</div>`}
+  $('#play').innerHTML=h+'</div>';
+  if(q.t==='col')colPaint()}
+const padHTML=()=>`<div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="del" aria-label="Dzēst">⌫</button><button data-k="0">0</button><button data-k="ok" class="okb" aria-label="Pārbaudīt">✓</button></div>`;
+function colHTML(){const{a,b,op}=P.q;const s=x=>String(x).padStart(2,' ').split('');const A=s(a),Bb=s(b);
+  return `<div class="col" id="col"><span></span><span class="cr" id="cr"></span><span></span><span></span><span id="at">${A[0]}</span><span id="au">${A[1]}</span><span class="sg">${op}</span><span>${Bb[0]}</span><span>${Bb[1]}</span><span class="ln"></span><span></span><span class="bx" id="b1"></span><span class="bx" id="b0"></span></div>`}
+function colPaint(st){const v=P.inp;const b0=$('#b0'),b1=$('#b1');if(!b0)return;
+  b0.textContent=v[0]||'';b1.textContent=v[1]||'';b0.className='bx'+(st?' '+st:v.length===0?' act':'');b1.className='bx'+(st?' '+st:v.length===1?' act':'')}
+const colAns=q=>q.op==='+'?q.a+q.b:q.a-q.b;
+function colHint(){const{a,b,op}=P.q;const ua=a%10,ub=b%10,ta=Math.floor(a/10),tb=Math.floor(b/10);
+  if(op==='+'){$('#cr').textContent='1';return T(`Vienas: ${ua} + ${ub} = ${ua+ub}. Raksti ${(ua+ub)%10}, bet 1 desmitu pārnes augšā. Desmiti: ${ta} + ${tb} + 1 = ${ta+tb+1}.`,`Единицы: ${ua} + ${ub} = ${ua+ub}. Пишем ${(ua+ub)%10}, а 1 десяток переносим наверх. Десятки: ${ta} + ${tb} + 1 = ${ta+tb+1}.`)}
+  $('#at').innerHTML=`<span class="strk">${ta}</span>`;$('#cr').textContent=String(ta-1);
+  return T(`Vienas: ${ua} ${M} ${ub} nevar! Aizņemamies 1 desmitu: ${ua+10} ${M} ${ub} = ${ua+10-ub}. Desmiti: ${ta} ${M} 1 ${M} ${tb} = ${ta-1-tb}.`,`Единицы: из ${ua} нельзя вычесть ${ub}! Занимаем 1 десяток: ${ua+10} − ${ub} = ${ua+10-ub}. Десятки: ${ta} − 1 − ${tb} = ${ta-1-tb}.`)}
+function key(k){const q=P.q;if(P.lock)return;
+  const max=q.t==='col'?2:4;
+  if(k==='del')P.inp=P.inp.slice(0,-1);else if(k==='ok'){if(P.inp.length)check();return}else if(P.inp.length<max)P.inp+=k;
+  beep(440,.04,'square',.03);
+  if(q.t==='col')colPaint();else{$('#ans').className='ans';$('#ans').innerHTML=(esc(P.inp)||'&nbsp;')+(q.unit&&P.inp?` <span style="font-size:.5em">${esc(q.unit)}</span>`:'')}}
+function check(choice){const q=P.q;let right,val;
+  if(q.t==='col'){val=+P.inp.split('').reverse().join('');right=colAns(q)}
+  else if(q.t==='num'){val=+P.inp;right=q.a}
+  else{val=q.o[choice];right=q._r}
+  const ok=val===right;P.tries++;
+  if(ok)return correct();
+  sBad();P.combo=0;
+  if(q.t==='ch'){const b=document.querySelector(`[data-o="${choice}"]`);b.classList.add('bad');b.disabled=true}
+  if(P.tries<2){$('#fb').className='fb bad';$('#fb').innerHTML=T('Gandrīz! Mēģini vēlreiz','Почти! Попробуй ещё');
+    if(q.t==='col'){colPaint('bad');const hn=$('#hint');hn.hidden=false;hn.innerHTML='💡 '+colHint();P.inp=''}else if(q.t==='num'){$('#ans').className='ans bad';P.inp=''}
+    return}
+  // reveal
+  P.lock=1;stAdd(subj(),false);
+  const shown=q.t==='col'?String(right):q.t==='num'?String(right)+(q.unit?' '+q.unit:''):right;
+  if(q.t==='col'){P.inp=String(right).split('').reverse().join('');colPaint('ok')}
+  if(q.t==='num'){$('#ans').className='ans ok';$('#ans').textContent=shown}
+  if(q.t==='ch')document.querySelectorAll('.opt').forEach(b=>{if(q.o[b.dataset.o]===right)b.classList.add('ok')});
+  $('#fb').className='fb bad';$('#fb').innerHTML=T('Pareizā atbilde: '+esc(shown),'Правильный ответ');
+  const pad=document.querySelector('.pad,.opts');const nx=document.createElement('button');nx.className='btn';nx.style.width='100%';nx.innerHTML=T('Tālāk ➜','Дальше');nx.onclick=next;pad.replaceWith(nx)}
+const subj=()=>P.kind==='les'?P.L.s:P.kind==='warm'?'mat':(P.q.s||'mat');
+function correct(){const q=P.q;P.lock=1;sOk();
+  const first=P.tries===1;if(first){P.ok++;P.combo++;P.max=Math.max(P.max,P.combo);if(q.t==='col')S.colOk++;if(subj()==='en')S.enOk++}
+  stAdd(subj(),first);
+  if(q.t==='col'){P.inp=String(colAns(q)).split('').reverse().join('');colPaint('ok')}
+  if(q.t==='num')$('#ans').className='ans ok';
+  if(q.t==='ch')document.querySelectorAll('.opt').forEach(b=>{if(q.o[b.dataset.o]===q._r)b.classList.add('ok')});
+  const praise=pick([['Super!','Супер!'],['Malacis!','Молодец!'],['Pareizi!','Верно!'],['Lieliski!','Отлично!'],['Bravo!','Браво!']]);
+  $('#fb').className='fb ok';$('#fb').innerHTML=T(praise[0]+(first?'':' (ar 2. mēģinājumu)'),praise[1]);
+  if(P.kind==='boss'&&first){P.hp--;const bb=$('#bossb');bb.classList.add('hit');const hp=bb.querySelectorAll('.hp i');hp.forEach((x,i)=>x.classList.toggle('off',i>=P.hp))}
+  if(P.combo===5||P.combo===10){S.gems++;toast('⚡',`Combo x${P.combo}! +1 💎`,'')}
+  setTimeout(next,first?850:1100)}
+function next(){P.lock=0;P.i++;if(P.i>=P.qs.length)return finish();renderQ()}
+function finish(){const n=P.qs.length,ok=P.ok,pct=ok/n;let h=`<div class="phd"><span></span></div><div class="pbody res">`;
+  newDay();streakTick();S.maxCombo=Math.max(S.maxCombo,P.max);
+  if(P.kind==='warm'){S.day.warm=true;const c=addCoins(3+ok);S.gems+=1;S.xp+=10*ok+10;
+    h+=`<div style="font-size:70px">🧮</div><h1>${T('Iesildīšanās gatava!','Разминка готова!')}</h1><div class="small">${ok}/${n} ${T('pareizi ar 1. mēģinājumu','верно с первой попытки')}</div><div class="gain"><div>${C('+'+c)}</div><div>${G('+1')}</div><div>✨ +${10*ok+10} XP</div></div>`}
+  else if(P.kind==='les'){const st=pct>=1?3:pct>=.75?2:pct>=.5?1:0;const prev=S.done[P.id];
+    let coins=ok+(st===3?5:st===2?3:0)+(prev?0:5);const gems=2+(st===3?1:0);const xp=10*ok+20;
+    const got=addCoins(coins);S.gems+=gems;S.xp+=xp;S.day.lessons++;
+    S.done[P.id]={st:Math.max(st,prev?prev.st:0),best:Math.max(Math.round(pct*100),prev?prev.best:0),n:(prev?prev.n:0)+1,last:today()};
+    if(S.pet.kind)S.pet.xp+=10;
+    h+=`<div class="stars">${[1,2,3].map(i=>`<span class="${i<=st?'on':''}">⭐</span>`).join('')}</div><h1>${T(st===3?'Perfekti!':st>=2?'Ļoti labi!':st===1?'Labi!':'Pamēģini vēlreiz!',st===3?'Идеально!':st>=2?'Очень хорошо!':st===1?'Хорошо!':'Попробуй ещё раз!')}</h1>
+    <div class="small">${ok}/${n} ${T('pareizi ar pirmo mēģinājumu','верно с первой попытки')}</div><div class="gain"><div>${C('+'+got)}</div><div>${G('+'+gems)}</div><div>✨ +${xp} XP</div></div>`;
+    if(got<coins)h+=`<div class="small">${T('Šodienas monētu limits sasniegts – kristāli un XP vēl krīt!','Дневной лимит монет достигнут, но кристаллы и опыт идут!')}</div>`;
+    if(st===0)h+=`<div class="small">${T('Vajag vismaz 4 no 8, lai dabūtu zvaigzni.','Нужно хотя бы 4 из 8 для звезды.')}</div>`}
+  else{const won=P.hp<=Math.floor(P.qs.length*.3);
+    if(won){const first=!S.boss[P.w.id];S.boss[P.w.id]=true;const got=addCoins(first?20:5);const gm=first?15:3;S.gems+=gm;S.xp+=150;
+      h+=`<div style="font-size:80px">🏆</div><h1>${T('Boss uzvarēts!','Босс побеждён!')}</h1><div class="small">${esc(P.w.bossN)} ${T('ir pieveikts. Nākamā sala ir atvērta!','повержен. Следующий остров открыт!')}</div><div class="gain"><div>${C('+'+got)}</div><div>${G('+'+gm)}</div><div>✨ +150 XP</div></div>`}
+    else{S.xp+=10*ok;h+=`<div style="font-size:80px">${P.w.boss}</div><h1>${T('Boss vēl turas!','Босс ещё держится!')}</h1><div class="small">${T(`Vajag trāpīt ${Math.ceil(P.qs.length*.7)} reizes. Tu trāpīji ${ok}. Atkārto nodarbības un mēģini vēlreiz!`,`Нужно ${Math.ceil(P.qs.length*.7)} попаданий, у тебя ${ok}. Повтори уроки и попробуй снова!`)}</div>`}}
+  const wasPet=!!S.pet.kind;checkAch();save();
+  h+=`<button class="btn y" id="endok">${T('Uz karti ➜','На карту')}</button>`;
+  if(!wasPet&&lessonsDone()>=3)h+=`<div class="hint">🥚 ${T('Tava ola sāk plaisāt! Ej uz „Draugs”.','Твоё яйцо трескается! Загляни в «Питомец».')}</div>`;
+  $('#play').innerHTML=h+'</div>';if(pct>=.75||P.kind==='boss'&&P.hp<=Math.floor(P.qs.length*.3)){sWin();confetti()}}
+
+/* ---------- chest ---------- */
+function openChest(){newDay();if(S.day.chest)return;if(S.day.lessons<2)return toast('🎁','Izej 2 nodarbības šodien, lai atvērtu lādi','Пройди 2 урока сегодня, чтобы открыть сундук');
+  S.day.chest=true;let r;if(Math.random()<.35){const c=addCoins(rnd(5,10));r=c?C('+'+c):G('+8');if(!c)S.gems+=8}else{const g=rnd(5,12);S.gems+=g;r=G('+'+g)}
+  const sb=S.streak.n>=3?Math.min(S.streak.n,10):0;if(sb)S.gems+=sb;save();
+  modal(`<div class="e chestA">🎁</div><h2>${T('Dienas lāde!','Сундук дня!')}</h2><div class="gain"><div>${r}</div>${sb?`<div>🔥 ${G('+'+sb)}</div>`:''}</div>${sb?`<div class="small">${T('Sērijas bonuss','Бонус за серию')}</div>`:''}<button class="btn y" data-close>${T('Forši!','Круто!')}</button>`);sWin();confetti();renderAll()}
+
+/* ---------- pet ---------- */
+const PETS=['🐉','🦄','🦊','🐼','🐱','🐧','🐶','🐢'];
+const FOOD=[['🍪',3,15],['🍓',5,30],['🎂',10,70]];
+const ACC=[['🎀','bow',10],['🎩','hat',15],['🕶️','glasses',20],['👑','crown',40]];
+function petStage(){const x=S.pet.xp;return x>=300?3:x>=100?2:1}
+function renderPet(){let h='<div class="pane">';
+  if(!S.pet.kind){const ready=lessonsDone()>=3;
+    h+=`<div class="petbox"><div class="pet" style="font-size:120px">🥚</div><div class="bubble">${ready?T('Ola ir gatava! Izvēlies, kas izšķilsies:','Яйцо готово! Выбери, кто вылупится:'):T(`Ola izšķilsies pēc 3 nodarbībām (${lessonsDone()}/3)`,`Яйцо вылупится после 3 уроков (${lessonsDone()}/3)`)}</div></div>`;
+    if(ready)h+=`<div class="card"><div class="pick">${PETS.map(p=>`<button data-hatch="${p}">${p}</button>`).join('')}</div></div>`}
+  else{const st=petStage(),sz=[0,90,130,170][st];const happy=S.pet.fed===today()||S.day.lessons>0;
+    const lines=happy?[['Tu esi gudra! Man ļoti patīk mācīties kopā!','Ты умница! Мне нравится учиться вместе!'],['Mmm, garšīgi! Paldies!','Ммм, вкусно! Спасибо!'],['Vēl viena nodarbība, un es izaugšu!','Ещё урок, и я подрасту!']]:[['Man garlaicīgi… Izejam vienu nodarbību?','Мне скучно… Пройдём урок?'],['Es esmu izsalcis!','Я проголодался!']];
+    const l=pick(lines);const next=st===1?100:st===2?300:null;
+    h+=`<div class="petbox"><div class="bubble">${T(l[0],l[1])}</div><div class="pet" style="font-size:${sz}px">${S.acc?`<span class="acc">${ACC.find(a=>a[1]===S.acc)?.[0]||''}</span>`:''}${S.pet.kind}${st===3?'<div style="font-size:.25em">✨✨✨</div>':''}</div><div class="petname">${esc(S.pet.name||'Draugs')} · ${T(['','Mazulis','Pusaudzis','Super!'][st],['','Малыш','Подросток','Супер!'][st])}</div></div>
+    <div class="card"><h3>${T('Augšana','Рост')}</h3><div class="bar"><i style="width:${next?Math.min(100,S.pet.xp/next*100):100}%;background:linear-gradient(90deg,#7cf29c,#36d6ff)"></i></div><div class="small">${next?`${S.pet.xp}/${next}`:T('Pilnībā izaudzis!','Полностью вырос!')} · ${T('+10 par katru nodarbību','+10 за каждый урок')}</div></div>
+    <div class="card"><h3>${T('Pabaro','Покорми')}</h3><div class="grid">${FOOD.map(f=>`<button class="item" data-feed="${f[0]}"><span class="e">${f[0]}</span><span class="p">${G(f[1])}</span><span class="small">+${f[2]} XP</span></button>`).join('')}</div></div>
+    <div class="card"><h3>${T('Aksesuāri','Аксессуары')}</h3><div class="grid">${ACC.map(a=>{const own=S.own.includes('acc-'+a[1]);return `<button class="item ${S.acc===a[1]?'use':own?'own':''}" data-acc="${a[1]}"><span class="e">${a[0]}</span>${own?`<span class="small">${S.acc===a[1]?T('Uzvilkts','Надето'):T('Uzvilkt','Надеть')}</span>`:`<span class="p">${G(a[2])}</span>`}</button>`}).join('')}</div></div>
+    <div class="card"><h3>${T('Vārds','Имя')}</h3><input class="fld" id="petname" maxlength="16" value="${esc(S.pet.name)}" placeholder="Pūkainītis"></div>`}
+  $('#v-pet').innerHTML=h+'</div>'}
+
+/* ---------- shop ---------- */
+const SKINS=[['sea','🌊','Okeāns',0],['snow','❄️','Ziema',25],['candy','🍭','Konfektes',40],['jungle','🌴','Džungļi',40],['space','🚀','Kosmoss',60]];
+const FRAMES=[['','⚪','Bez rāmja',0],['gold','🥇','Zelts',15],['ice','🧊','Ledus',20],['fire','🔥','Uguns',25],['rainbow','🌈','Varavīksne',35],['galaxy','🌌','Galaktika',50]];
+function renderShop(){const free=S.coins;let h=`<div class="pane"><h2 class="sec">${T('Īstās balvas','Настоящие награды')}</h2><div class="card"><div class="small">${T('Krāj monētas un apmaini tās pie mammas vai tēta!','Копи монеты и меняй их у мамы или папы!')}</div><div class="grid" style="margin-top:10px">`;
+  for(const r of S.parent.rewards){const can=free>=r.p;h+=`<div class="item"><span class="e">${esc(r.e)}</span><span>${esc(r.n)}</span><span class="p">${C(r.p)}</span><button class="btn sm ${can?'g':'w'}" data-want="${esc(r.id)}" ${can?'':'disabled'}>${can?T('Gribu!','Хочу!'):T('Vēl '+(r.p-free),'Не хватает '+(r.p-free))}</button></div>`}
+  h+=`</div>`;
+  const rq=S.req.slice().reverse().slice(0,8);
+  if(rq.length){h+=`<h3 style="margin-top:14px">${T('Mani pieprasījumi','Мои запросы')}</h3>`+rq.map(r=>`<div class="req"><span class="e">${esc(r.e)}</span><div><b>${esc(r.n)}</b><div class="small">${C(r.p)}</div></div><span class="s ${r.s}">${r.s==='wait'?T('Gaida apstiprinājumu','Ждёт подтверждения'):r.s==='given'?T('Saņemts! 🎉','Получено!'):T('Atteikts, monētas atgrieztas','Отказано, монеты вернулись')}</span></div>`).join('')}
+  if(S.held)h+=`<div class="small" style="margin-top:6px">${T(`Rezervēts: ${S.held} monētas`,`Заморожено: ${S.held} монет`)}</div>`;
+  h+=`</div><h2 class="sec">${T('Spēles lietas','Игровые вещи')}</h2><div class="card"><h3>${T('Kartes izskats','Вид карты')}</h3><div class="grid">${SKINS.map(s=>shopItem('skin',s,S.skin===s[0])).join('')}</div>
+  <h3 style="margin-top:12px">${T('Avatara rāmis','Рамка аватара')}</h3><div class="grid">${FRAMES.map(s=>shopItem('frame',s,S.frame===s[0])).join('')}</div></div></div>`;
+  $('#v-shop').innerHTML=h}
+function shopItem(kind,[id,e,n,p],on){const own=p===0||S.own.includes(kind+'-'+id)||(kind==='skin'&&S.own.includes(id));
+  return `<button class="item ${on?'use':own?'own':''}" data-buy="${kind}:${id}"><span class="e">${e}</span><span>${n}</span>${own?`<span class="small">${on?T('Izmanto','Используется'):T('Izvēlēties','Выбрать')}</span>`:`<span class="p">${G(p)}</span>`}</button>`}
+function buy(kind,id){const list=kind==='skin'?SKINS:FRAMES;const it=list.find(x=>x[0]===id);const key=kind+'-'+id;const own=it[3]===0||S.own.includes(key)||(kind==='skin'&&S.own.includes(id));
+  if(!own){if(S.gems<it[3])return toast('💎',`Vajag vēl ${it[3]-S.gems} kristālus`,`Не хватает ${it[3]-S.gems} кристаллов`);S.gems-=it[3];S.own.push(key);sWin();toast(it[1],'Nopirkts!','Куплено!')}
+  if(kind==='skin')S.skin=id;else S.frame=id;save();renderAll()}
+function want(rid){const r=S.parent.rewards.find(x=>x.id===rid);if(!r||S.coins<r.p)return;
+  modal(`<div class="e">${esc(r.e)}</div><h2>${esc(r.n)}</h2><div class="gain"><div>${C(r.p)}</div></div><div class="small">${T('Monētas tiks rezervētas, līdz mamma vai tētis apstiprinās.','Монеты заморозятся, пока мама или папа не подтвердят.')}</div><button class="btn g" data-wantok="${esc(r.id)}">${T('Jā, gribu!','Да, хочу!')}</button><button class="btn w" data-close>${T('Vēl ne','Пока нет')}</button>`)}
+function wantOk(rid){const r=S.parent.rewards.find(x=>x.id===rid);if(!r||S.coins<r.p)return close();S.coins-=r.p;S.held+=r.p;S.req.push({id:'q'+Date.now(),rid:r.id,e:r.e,n:r.n,p:r.p,s:'wait',t:today()});save();close();sWin();toast('📨','Pieprasījums nosūtīts mammai!','Запрос отправлен маме!');renderAll()}
+
+/* ---------- me ---------- */
+const FACES=['🦊','🐱','🐼','🦄','🐸','🐯','🐰','🐨','🦁','🐵','🐻','🐙','👧','👸','🧚','🥷'];
+const BGS=['#ff9f1c','#ff5d73','#7b5cff','#06b67a','#0a6fd1','#ffd166','#ff8fab','#1d2340'];
+function renderMe(){const L=lvl(),t=title(L.n);let h=`<div class="pane"><div class="card" style="text-align:center"><div style="display:flex;justify-content:center">${avaHTML(96)}</div><h2 style="margin-top:8px">${esc(S.nick||'Varonis')}</h2><div class="small">${L.n}. ${T('līmenis','уровень')} · ${t[0]}${S.ru?' · '+t[1]:''}</div></div>
+  <div class="card"><h3>${T('Segvārds','Ник')}</h3><input class="fld" id="nick" maxlength="16" value="${esc(S.nick)}" placeholder="Zvaigznīte"><div class="small">${T('Izdomā spēles vārdu, ne īsto vārdu.','Придумай игровое имя, не настоящее.')}</div>
+  <h3 style="margin-top:12px">${T('Tēls','Персонаж')}</h3><div class="pick">${FACES.map(f=>`<button data-face="${f}" class="${S.face===f?'on':''}">${f}</button>`).join('')}</div>
+  <h3 style="margin-top:12px">${T('Fona krāsa','Цвет фона')}</h3><div class="pick">${BGS.map(c=>`<button data-bg="${c}" class="sw ${S.bg===c?'on':''}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div></div>
+  <div class="card"><h3>${T('Sasniegumi','Достижения')} ${S.ach.length}/${ACH.length}</h3><div class="ach">${ACH.map(a=>`<div class="${S.ach.includes(a[0])?'got':''}"><span class="e">${a[1]}</span>${T(a[2],a[3])}</div>`).join('')}</div></div>
+  <div class="card"><h3>${T('Mani priekšmeti','Мои предметы')}</h3>${statRows()}</div>
+  <div class="card"><button class="btn w" id="ruT" style="width:100%">${S.ru?'Paslēpt krievu tekstu':'Rādīt krievu tekstu (RU)'}</button><button class="btn w" id="toParent" style="width:100%;margin-top:10px">🔒 Vecākiem · Для родителей</button></div></div>`;
+  $('#v-me').innerHTML=h}
+function statRows(){const ks=Object.keys(SUB).filter(k=>S.st[k]);if(!ks.length)return `<div class="small">${T('Izej pirmo nodarbību!','Пройди первый урок!')}</div>`;
+  return ks.map(k=>{const x=S.st[k],p=Math.round(x.ok/x.n*100);return `<div class="srow"><span>${SUB[k].e} ${S.ru?SUB[k].ru:SUB[k].lv}</span><div class="bar"><i style="width:${p}%;background:${SUB[k].c}"></i></div><span>${p}%</span></div>`}).join('')}
+
+/* ---------- parent ---------- */
+let parentOK=false,pinBuf='',pinStage='';
+const hash=s=>{let h=7;for(const c of s+'zs')h=(h*31+c.charCodeAt(0))%1000003;return 'h'+h};
+function toParent(){show('parent');parentOK=false;pinBuf='';pinStage=S.parent.pin?'enter':'new';renderParent()}
+function renderParent(){let h='<div class="pane">';
+  if(!parentOK){const title=pinStage==='new'?'Придумайте PIN из 4 цифр':pinStage==='again'?'Повторите PIN':'Введите PIN родителя';
+    h+=`<div class="card" style="text-align:center"><h2>🔒 ${title}</h2><div class="small">Здесь вы настраиваете награды и подтверждаете обмены. PIN защищает от случайных нажатий, это не банковская защита.</div><div class="pinpad">${[0,1,2,3].map(i=>`<i class="${i<pinBuf.length?'f':''}"></i>`).join('')}</div><div class="pad" id="ppad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-p="${n}">${n}</button>`).join('')}<button data-p="del">⌫</button><button data-p="0">0</button><button data-p="back" class="okb">✕</button></div>${pinStage==='enter'?`<button class="btn w sm" id="forgot" style="margin-top:12px">Забыли PIN?</button>`:''}</div></div>`;
+    $('#v-parent').innerHTML=h;return}
+  const P_=S.parent;const wait=S.req.filter(r=>r.s==='wait');
+  h+=`<h2 class="sec">Родительский режим</h2>
+  <div class="card"><h2>Запросы ${wait.length?`(${wait.length})`:''}</h2>${wait.length?wait.map(r=>`<div class="req"><span class="e">${esc(r.e)}</span><div><b>${esc(r.n)}</b><div class="small">${C(r.p)} · ${esc(r.t)}</div></div><span style="margin-left:auto;display:flex;gap:6px"><button class="btn g sm" data-give="${esc(r.id)}">Выдано</button><button class="btn r sm" data-deny="${esc(r.id)}">Отказать</button></span></div>`).join(''):'<div class="small">Новых запросов нет.</div>'}
+  ${S.req.filter(r=>r.s!=='wait').slice(-5).reverse().map(r=>`<div class="req"><span class="e">${esc(r.e)}</span><div>${esc(r.n)}<div class="small">${esc(r.t)}</div></div><span class="s ${r.s}">${r.s==='given'?'выдано':'отказ'}</span></div>`).join('')}</div>
+  <div class="card"><h2>Магазин наград</h2><div class="small">Эмодзи, название (как увидит ребёнок) и цена в монетах. За урок обычно 8–18 монет.</div><div id="rlist">${P_.rewards.map(r=>`<div class="prow" data-rid="${esc(r.id)}"><input class="e" value="${esc(r.e)}" maxlength="4" aria-label="Эмодзи"><input class="n" value="${esc(r.n)}" maxlength="40" aria-label="Название"><input class="p" type="number" min="1" max="9999" value="${r.p}" aria-label="Цена"><button class="btn r sm" data-del="${esc(r.id)}" aria-label="Удалить">✕</button></div>`).join('')}</div>
+  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn w sm" id="radd">+ Добавить награду</button><button class="btn g sm" id="rsave">Сохранить</button></div></div>
+  <div class="card"><h2>Лимит монет в день</h2><div style="display:flex;gap:10px;align-items:center"><input type="range" id="lim" min="20" max="150" step="5" value="${P_.limit}" style="flex:1"><b id="limv">${P_.limit}</b></div><div class="small">Сверх лимита ребёнок получает только кристаллы и опыт. Сегодня заработано: ${S.day.coins}.</div></div>
+  <div class="card"><h2>Бонус от родителей</h2><div class="small">Например, за хорошую оценку в e-klase или помощь дома. Не учитывается в дневном лимите.</div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">${[10,20,50].map(n=>`<button class="btn y sm" data-bonus="${n}">+${n} ${C('')}</button>`).join('')}</div></div>
+  <div class="card"><h2>Прогресс</h2><div class="small">Монет: ${S.coins} (заморожено ${S.held}) · всего заработано ${S.earned} · кристаллов ${S.gems} · серия ${S.streak.n} дн. · уроков пройдено ${lessonsDone()} из ${Object.keys(LES).length} · боссов ${Object.keys(S.boss).length} · столбиков верно: ${S.colOk}</div>
+  ${Object.keys(SUB).filter(k=>S.st[k]).map(k=>{const x=S.st[k],p=Math.round(x.ok/x.n*100);return `<div class="srow"><span>${SUB[k].ru}</span><div class="bar"><i style="width:${p}%;background:${SUB[k].c}"></i></div><span>${p}%</span></div>`}).join('')}
+  ${weak()}</div>
+  <div class="card"><h2>Настройки</h2><label style="display:flex;gap:10px;align-items:center;font-weight:800;min-height:44px"><input type="checkbox" id="openall" ${P_.open?'checked':''} style="width:24px;height:24px"> Открыть все острова сразу (иначе по датам или после босса)</label>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn w sm" id="chpin">Сменить PIN</button><button class="btn r sm" id="reset">Сбросить весь прогресс</button><button class="btn sm" id="pexit">Выйти</button></div></div>
+  <div class="card"><h2>Резервная копия</h2><div class="small">Прогресс хранится только в этом телефоне. Чтобы перенести на другой телефон или подстраховаться, скопируйте код и сохраните его в заметках. Чтобы восстановить, вставьте код и нажмите «Восстановить».</div><textarea class="fld" id="bk" rows="3" style="margin-top:8px;font-size:13px" aria-label="Код"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn w sm" id="bkcopy">Скопировать код</button><button class="btn y sm" id="bkload">Восстановить из кода</button></div></div></div>`;
+  $('#v-parent').innerHTML=h}
+function weak(){const w=Object.entries(S.done).filter(([k,d])=>d.best<75&&LES[k]);if(!w.length)return '<div class="small" style="margin-top:8px">Слабых тем пока не видно.</div>';
+  return `<h3 style="margin-top:10px">Стоит повторить</h3>`+w.map(([k,d])=>`<div class="small">• ${esc(LES[k].ru)}: лучший результат ${d.best}%</div>`).join('')}
+function pinKey(k){if(k==='back'){show('me');return}if(k==='del'){pinBuf=pinBuf.slice(0,-1);return renderParent()}
+  if(pinBuf.length<4)pinBuf+=k;renderParent();if(pinBuf.length<4)return;
+  setTimeout(()=>{if(pinStage==='enter'){if(hash(pinBuf)===S.parent.pin){parentOK=true}else{toast('❌','Неверный PIN','')}pinBuf=''}
+  else if(pinStage==='new'){pinStage='again';pinStage2=pinBuf;pinBuf=''}
+  else if(pinStage==='again'){if(pinBuf===pinStage2){S.parent.pin=hash(pinBuf);save();parentOK=true;toast('✅','PIN сохранён','')}else{toast('❌','PIN не совпал, ещё раз','');pinStage='new'}pinBuf=''}
+  renderParent()},150)}
+let pinStage2='';
+function forgot(){const a=rnd(13,19),b=rnd(6,9);modal(`<h2>Сброс PIN</h2><div>Чтобы сбросить PIN, решите пример для взрослых:</div><div class="big">${a} × ${b} = ?</div><input class="fld" id="fg" inputmode="numeric" aria-label="Ответ"><button class="btn" id="fgok" data-a="${a*b}">Сбросить PIN</button><button class="btn w" data-close>Отмена</button>`)}
+function saveRewards(){const rows=[...document.querySelectorAll('#rlist .prow')];S.parent.rewards=rows.map(r=>({id:r.dataset.rid,e:r.querySelector('.e').value.trim()||'🎁',n:r.querySelector('.n').value.trim()||'Награда',p:Math.max(1,Math.min(9999,parseInt(r.querySelector('.p').value)||1))}));save()}
+
+/* ---------- nav & events ---------- */
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));cur=v;renderView();scrollTo(0,0)}
+let cur='map';
+function renderView(){renderTop();({map:renderMap,pet:renderPet,shop:renderShop,me:renderMe,parent:renderParent})[cur]()}
+function renderAll(){renderView()}
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-close]');if(!t)return;const d=t.dataset;
+  if(t.closest('#nav')&&d.v)return show(d.v);
+  if(d.close!==undefined&&t.matches('[data-close]'))return close();
+  if(t.id==='quit')return modal(`<h2>${T('Iziet no nodarbības?','Выйти из урока?')}</h2><div class="small">${T('Progress šajā nodarbībā netiks saglabāts.','Прогресс урока не сохранится.')}</div><button class="btn r" id="quitok">${T('Iziet','Выйти')}</button><button class="btn w" data-close>${T('Turpināt','Продолжить')}</button>`);
+  if(t.id==='quitok'){close();return quit()}
+  if(t.id==='endok')return quit();
+  if(d.les)return startLesson(d.les);
+  if(d.boss)return startBoss(d.boss);
+  if(t.id==='warm')return startWarm();
+  if(t.id==='chest')return openChest();
+  if(d.k)return key(d.k);
+  if(d.o!==undefined&&P&&!P.lock)return check(+d.o);
+  if(t.id==='say')return say(P.q.say);
+  if(d.hatch){S.pet={kind:d.hatch,name:'',xp:0,fed:''};checkAch();save();confetti();sWin();return renderAll()}
+  if(d.feed){const f=FOOD.find(x=>x[0]===d.feed);if(S.gems<f[1])return toast('💎','Nepietiek kristālu','Не хватает кристаллов');S.gems-=f[1];S.pet.xp+=f[2];S.pet.fed=today();save();beep(880,.1,'triangle');toast(f[0],'Ņam-ņam!','Ням-ням!');return renderAll()}
+  if(d.acc){const a=ACC.find(x=>x[1]===d.acc);const k='acc-'+a[1];if(!S.own.includes(k)){if(S.gems<a[2])return toast('💎',`Vajag vēl ${a[2]-S.gems} kristālus`,'');S.gems-=a[2];S.own.push(k)}S.acc=S.acc===a[1]?'':a[1];save();return renderAll()}
+  if(d.buy){const[k,id]=d.buy.split(':');return buy(k,id)}
+  if(d.want)return want(d.want);
+  if(d.wantok)return wantOk(d.wantok);
+  if(d.face){S.face=d.face;save();return renderAll()}
+  if(d.bg){S.bg=d.bg;save();return renderAll()}
+  if(t.id==='ruT'){S.ru=!S.ru;save();return renderAll()}
+  if(t.id==='toParent')return toParent();
+  if(d.p!==undefined)return pinKey(d.p);
+  if(t.id==='forgot')return forgot();
+  if(t.id==='fgok'){if(+$('#fg').value===+t.dataset.a){S.parent.pin='';save();close();pinStage='new';pinBuf='';toast('✅','PIN сброшен, задайте новый','');renderParent()}else toast('❌','Неверно','');return}
+  if(d.give||d.deny){const r=S.req.find(x=>x.id===(d.give||d.deny));if(r&&r.s==='wait'){S.held-=r.p;if(d.deny){S.coins+=r.p;r.s='no'}else{r.s='given'}checkAch();save()}return renderAll()}
+  if(t.id==='radd'){saveRewards();S.parent.rewards.push({id:'r'+Date.now(),e:'🎁',n:'Новая награда',p:50});save();return renderParent()}
+  if(d.del){saveRewards();S.parent.rewards=S.parent.rewards.filter(r=>r.id!==d.del);save();return renderParent()}
+  if(t.id==='rsave'){saveRewards();toast('✅','Сохранено','');return renderParent()}
+  if(d.bonus){const n=+d.bonus;S.coins+=n;S.earned+=n;S.bonus.push({n,t:today()});checkAch();save();toast('🪙',`+${n} монет добавлено`,'');return renderAll()}
+  if(t.id==='chpin'){pinStage='new';parentOK=false;pinBuf='';return renderParent()}
+  if(t.id==='reset')return modal(`<h2>Сбросить весь прогресс?</h2><div class="small">Монеты, кристаллы, питомец, уроки и достижения обнулятся. Награды и PIN останутся.</div><button class="btn r" id="resetok">Да, сбросить</button><button class="btn w" data-close>Отмена</button>`);
+  if(t.id==='resetok'){const par=S.parent;S=DEF();S.parent=par;save();close();renderMap.did=0;return renderAll()}
+  if(t.id==='pexit'){parentOK=false;return show('me')}
+  if(t.id==='bkcopy'){const c=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('#bk').value=c;$('#bk').select();try{navigator.clipboard.writeText(c).then(()=>toast('📋','Код скопирован',''),()=>toast('📋','Выделите код и скопируйте',''))}catch(e){toast('📋','Выделите код и скопируйте','')}return}
+  if(t.id==='bkload'){try{const o=JSON.parse(decodeURIComponent(escape(atob($('#bk').value.trim()))));if(!o||o.v!==1)throw 0;S=Object.assign(DEF(),o);newDay();save();toast('✅','Прогресс восстановлен','');renderMap.did=0;return renderAll()}catch(e){return toast('❌','Код не подходит','')}}
+});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='nick'){S.nick=t.value.slice(0,16);save();renderTop()}
+  if(t.id==='petname'){S.pet.name=t.value.slice(0,16);save()}
+  if(t.id==='lim'){S.parent.limit=+t.value;$('#limv').textContent=t.value;save()}
+  if(t.id==='openall'){S.parent.open=t.checked;save()}});
+document.addEventListener('keydown',e=>{if(!P||!$('#play').classList.contains('on'))return;
+  if(P.q&&(P.q.t==='col'||P.q.t==='num')){if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('del');else if(e.key==='Enter')key('ok')}});
+
+renderAll();
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+
+/* ---------- cloud sync ---------- */
+(async()=>{try{if(!window.claude||!claude.use)return;const user=await claude.use('user');const d=await claude.use('db');if(!user||!d)return;const id=await user.id();if(!id)return;
+  db=d;uid=id;const snap=await db.doc('data/users/'+uid+'/game').get();
+  if(snap&&snap.exists){const r=snap.data();if(r&&r.ts>S.ts){try{S=Object.assign(DEF(),JSON.parse(r.s));newDay();localStorage.setItem(KEY,r.s);if(!P)renderAll()}catch(e){}}else if(S.ts>(r?.ts||0))save()}
+  else if(snap&&!snap.metadata?.fromCache&&S.ts)save()}catch(e){}})();
+}
+</script>
+</body>
+</html>
