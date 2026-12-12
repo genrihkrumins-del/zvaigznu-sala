@@ -253,15 +253,16 @@ const DEF=()=>({v:1,ts:0,ru:true,nick:'',face:'🦊',bg:'#ff9f1c',frame:'',skin:
   done:{},boss:{},st:{},colOk:0,enOk:0,maxCombo:0,ach:[],
   pet:{kind:'',name:'',xp:0,fed:''},
   parent:{pin:'',limit:50,open:false,rewards:[
-    {id:'r1',e:'📺',n:'30 min multfilmas',p:40},
-    {id:'r2',e:'🍦',n:'Saldējums',p:60},
-    {id:'r3',e:'🎮',n:'20 min spēles telefonā',p:50},
+    {id:'r1',e:'📺',n:'30 min multfilmas',p:200},
+    {id:'r2',e:'🍦',n:'Saldējums',p:300},
+    {id:'r3',e:'🎮',n:'20 min spēles telefonā',p:250},
     {id:'r4',e:'🍕',n:'Es izvēlos vakariņas',p:120},
     {id:'r5',e:'🎬',n:'Kino ar mammu',p:300},
     {id:'r6',e:'🧸',n:'Mīkstā rotaļlieta',p:500}]},
   req:[],bonus:[]});
 let S=DEF();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(DEF(),JSON.parse(raw))}catch(e){}
+if(!S.mig1){for(const[id,o,n]of[['r1',40,200],['r2',60,300],['r3',50,250]]){const r=S.parent.rewards.find(x=>x.id===id);if(r&&r.p===o)r.p=n}S.mig1=1}
 let db=null,uid=null,cloudT=0;
 function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
   if(db&&uid){clearTimeout(cloudT);cloudT=setTimeout(()=>{db.doc('data/users/'+uid+'/game').set({ts:S.ts,s:JSON.stringify(S)}).catch(()=>{})},1500)}}
