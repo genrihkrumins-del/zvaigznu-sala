@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="lv">
+<html lang="lv" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a3d7a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -356,7 +357,7 @@ function words(){return pick([
   ()=>{const[a,b]=pick(SYN);const w=shuf(ANT.map(p=>p[1]).filter(x=>x!==b)).slice(0,2);return ch(`Atrodi sinonīmu (līdzīgas nozīmes vārdu) vārdam „${a}”`,'Найди синоним (похожее по смыслу)',[b,...w])},
   ()=>{const[a,b]=pick(DEM);const w=shuf(DEM.filter(p=>p[0]!==a)).slice(0,1).map(p=>p[1]);return ch(`Kā saka mīļi (pamazināmi): „${a}” → ?`,'Уменьшительно-ласкательное слово',[b,a+(a.endsWith('s')?'i':'s'),...w])},
   ()=>{const s=pick(ADJ);return ch('Atrodi īpašības vārdu (kāds?)','Найди прилагательное (какой?)',s)}])()}
-const VERB=[['lasa','grāmata','zila'],['skrien','ātrs','kāja'],['dzied','putns','skaļš'],['raksta','burts','glīts'],['lec','zaķis','balts'],['zīmē','zīmulis','krāsains'],['peld','zivs','slapjš'],['guļ','gulta','miegains'],['ēd','maize','garšīgs'],['spēlē','bumba','jautrs']];
+const VERB=[['lasa','grāmata','zila'],['skrien','ātrs','kāja'],['dzied','putns','skaļš'],['dejo','deja','priecīgs'],['lec','zaķis','balts'],['krāso','krāsa','krāsains'],['peld','zivs','slapjš'],['guļ','gulta','miegains'],['ēd','maize','garšīgs'],['ripo','bumba','apaļš']];
 function verbs(){return pick([
   ()=>{const s=pick(VERB);return ch('Atrodi darbības vārdu (ko dara?)','Найди глагол (что делает?)',s)},
   ()=>{const s=pick(VERB);return ch('Atrodi darbības vārdu (ko dara?)','Найди глагол (что делает?)',s)},
