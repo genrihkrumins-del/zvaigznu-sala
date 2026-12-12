@@ -42,8 +42,8 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
 /* views */
 main{flex:1;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .view{display:none}.view.on{display:block}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px #0003;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-.nav button{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 2px;border-radius:16px;font-weight:900;font-size:13px;color:var(--soft);min-height:56px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px #0003;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 2px;border-radius:16px;font-weight:900;font-size:12px;color:var(--soft);min-height:56px}
 .nav button .e{font-size:26px;line-height:1.1}
 .nav button.on{background:#e7f1ff;color:var(--sea)}
 .nav .dot{position:absolute;margin-left:22px;margin-top:-2px;width:12px;height:12px;border-radius:50%;background:var(--coral)}
@@ -206,6 +206,39 @@ main{flex:1;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .pinpad{display:flex;justify-content:center;gap:10px;font-size:30px;margin:6px 0}
 .pinpad i{width:20px;height:20px;border-radius:50%;border:3px solid var(--sea)}
 .pinpad i.f{background:var(--sea)}
+
+.arena{position:relative;height:60vh;border-radius:24px;background:linear-gradient(#12235a,#2b1470);overflow:hidden;touch-action:manipulation}
+.arena.flat{height:auto;background:none;overflow:visible}
+.fall{position:absolute;top:-70px;font-size:46px;width:66px;height:66px;animation:drop 3s linear forwards}
+@keyframes drop{to{transform:translateY(calc(60vh + 90px))}}
+.bub{position:absolute;width:29%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#9be7ff 40%,#36a8ff);font-family:"Baloo 2",sans-serif;font-size:34px;font-weight:800;color:#0a3d7a;animation:float 2.4s ease-in-out infinite;box-shadow:inset 0 -6px 12px #0003}
+.bub.bad{animation:shake .35s}
+@keyframes float{50%{transform:translateY(-14px)}}
+.wheel{position:relative;width:min(300px,78vw);margin:6px auto}.wheel svg{width:100%;display:block}.wheel .ptr{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:30px;color:#1d2340;z-index:2}
+.alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.stk{border-radius:16px;background:#f3f5fb;border:3px solid #e1e6f2;padding:6px 4px;text-align:center;font-size:12px;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.stk .e{font-size:34px;line-height:1.2}.stk.r1{border-color:#36d6ff;background:#e6f9ff}.stk.r2{border-color:#ffc21a;background:#fff5cc;box-shadow:0 0 12px #ffc21a88}.stk.no{opacity:.55}
+.res .alb{grid-template-columns:repeat(auto-fit,minmax(96px,120px));justify-content:center}
+.tix{font-size:28px;font-weight:900}
+.ri{position:absolute;font-size:40px;line-height:1}
+.duel{display:grid;grid-template-rows:1fr auto 1fr;min-height:100%;max-width:560px;margin:0 auto;width:100%}
+.half{padding:14px;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}
+.half.mom{transform:rotate(180deg);background:#ffe1ea}.half.kid{background:#e1f0ff}
+.dsc{font-weight:900}
+.mid{display:flex;gap:10px;align-items:center;padding:8px 12px;background:#1d2340}
+.track{flex:1;position:relative;height:46px;background:repeating-linear-gradient(90deg,#fff3 0 10px,transparent 10px 20px);border-radius:12px}
+.track span{position:absolute;font-size:26px;transition:left .3s;left:0}#ra{top:-2px}#rb{top:16px}
+.track i{position:absolute;right:4px;top:8px;font-size:24px;font-style:normal}
+.task{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:2px solid #eef1f8;font-weight:800}.task .e{font-size:26px}.task .sp{margin-left:auto;flex:none}
+.today.ev{background:linear-gradient(135deg,#0f5132,#b3261e);color:#fff}.today.ev .small{color:#ffe9c7}
+.today.ev .item{background:#ffffff1f;border-color:#ffffff55;color:#fff}
+.snowing::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(3px 3px at 20% 10%,#fff 50%,transparent 51%) 0 0/120px 120px,radial-gradient(2px 2px at 70% 40%,#fff 50%,transparent 51%) 0 0/90px 90px;animation:snow 9s linear infinite;opacity:.8}
+@keyframes snow{to{background-position:0 360px,0 270px}}
+.skin-xmas .map{background:radial-gradient(4px 4px at 30% 30%,#ffd166 50%,transparent 51%) 0 0/70px 70px,linear-gradient(#0f5132,#14532d)}
+.skin-easter .map{background:radial-gradient(circle at 20% 20%,#ffe5f1 0 30px,transparent 31px) 0 0/120px 120px,linear-gradient(#c8f7c5,#fff6b3)}
+.fr-xmas{background:repeating-conic-gradient(#d62828 0 30deg,#fff 30deg 60deg,#2a9d50 60deg 90deg)}
+.fr-easter{background:conic-gradient(#ffb3d1,#fff6b3,#b8f0e6,#c9b6ff,#ffb3d1)}
+.bonusnote{background:#dcfbea;color:#0b6b45;border-radius:14px;padding:8px 12px;font-weight:900}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -214,6 +247,7 @@ main{flex:1;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   <header class="top" id="top"></header>
   <main>
     <section class="view on" id="v-map"></section>
+    <section class="view" id="v-games"></section>
     <section class="view" id="v-pet"></section>
     <section class="view" id="v-shop"></section>
     <section class="view" id="v-me"></section>
@@ -221,6 +255,7 @@ main{flex:1;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   </main>
   <nav class="nav" id="nav">
     <button data-v="map" class="on"><span class="e">🗺️</span>Karte</button>
+    <button data-v="games"><span class="e">🎮</span>Spēles</button>
     <button data-v="pet"><span class="e" id="navPet">🥚</span>Draugs</button>
     <button data-v="shop"><span class="e">🛍️</span>Veikals</button>
     <button data-v="me"><span class="e">⭐</span>Es</button>
@@ -259,9 +294,10 @@ const DEF=()=>({v:1,ts:0,ru:true,nick:'',face:'🦊',bg:'#ff9f1c',frame:'',skin:
     {id:'r4',e:'🍕',n:'Es izvēlos vakariņas',p:120},
     {id:'r5',e:'🎬',n:'Kino ar mammu',p:300},
     {id:'r6',e:'🧸',n:'Mīkstā rotaļlieta',p:500}]},
-  req:[],bonus:[]});
+  req:[],bonus:[],tickets:1,stk:{},room:[],tlog:[],miss:{},ev:{},hi:{},snd:true});
 let S=DEF();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(DEF(),JSON.parse(raw))}catch(e){}
+S.parent.tasks=S.parent.tasks||[{id:'t1',e:'📖',n:'Izlasīt 10 lappuses',c:15,daily:1},{id:'t2',e:'🧹',n:'Sakārtot savu istabu',c:10,daily:1},{id:'t3',e:'🎵',n:'Iemācīties dzejoli',c:25,daily:0}];
 if(!S.mig1){for(const[id,o,n]of[['r1',40,200],['r2',60,300],['r3',50,250]]){const r=S.parent.rewards.find(x=>x.id===id);if(r&&r.p===o)r.p=n}S.mig1=1}
 let db=null,uid=null,cloudT=0;
 function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
@@ -466,7 +502,11 @@ const ACH=[
  ['gift','🎁','Pirmā balva','Первая награда',()=>S.req.some(r=>r.s==='given')],
  ['pet','🐣','Jauns draugs','Новый друг',()=>!!S.pet.kind],
  ['en30','🇬🇧','English star','Звезда английского',()=>S.enOk>=30],
- ['combo','⚡','Combo x8','Комбо x8',()=>S.maxCombo>=8]];
+ ['combo','⚡','Combo x8','Комбо x8',()=>S.maxCombo>=8],
+ ['album','📒','Pilna kolekcija','Коллекция собрана',()=>ALB.some(a=>a.s.every((_,i)=>S.stk[a.id+i]))],
+ ['duel','🤺','Uzvarēta mamma','Победа над мамой',()=>(S.duelWins||0)>=1],
+ ['mini','🎮','20 punkti mini-spēlē','20 очков в мини-игре',()=>(S.miniMax||0)>=20],
+ ['task','✅','Mammas uzdevums','Задание мамы',()=>S.tlog.some(x=>x.s==='ok')]];
 function checkAch(){for(const a of ACH){if(!S.ach.includes(a[0])&&a[4]()){S.ach.push(a[0]);S.gems+=5;toast(a[1],`${a[2]}! +5 💎`,a[3])}}}
 
 /* ---------- economy ---------- */
@@ -475,13 +515,14 @@ function stAdd(s,ok){const x=S.st[s]||(S.st[s]={ok:0,n:0});x.n++;if(ok)x.ok++}
 function streakTick(){const t=today();if(S.streak.last===t)return;S.streak.n=S.streak.last===yday()?S.streak.n+1:1;S.streak.last=t}
 
 /* ---------- sound / fx ---------- */
-let AC=null;function beep(f,d,type,v){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.value=v||.08;o.connect(g);g.connect(AC.destination);const t=AC.currentTime;g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)}catch(e){}}
+let AC=null;function beep(f,d,type,v){if(S.snd===false)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.value=v||.08;o.connect(g);g.connect(AC.destination);const t=AC.currentTime;g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)}catch(e){}}
 const sOk=()=>{beep(660,.12,'triangle');setTimeout(()=>beep(990,.18,'triangle'),90)};
 const sBad=()=>beep(180,.25,'sawtooth',.05);
 const sWin=()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.2,'triangle'),i*110));
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cs=['#ffc21a','#ff5d73','#36d6ff','#7cf29c','#c9b6ff'];for(let i=0;i<50;i++){const d=document.createElement('i');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=pick(cs);d.style.animationDelay=Math.random()*.6+'s';d.style.animationDuration=1.4+Math.random()+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
 let toastT=0;function toast(e,lv,ru){const t=$('#toast');t.innerHTML=`<span class="e">${e}</span><div>${T(lv,ru)}</div>`;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
-function say(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='en-GB';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speak(text,lang){if(S.snd===false)return false;try{const vs=speechSynthesis.getVoices();const v=vs.find(x=>(x.lang||'').toLowerCase().startsWith(lang));if(lang!=='en'&&!v)return false;const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-GB':'lv-LV';if(v)u.voice=v;u.rate=lang==='en'?.85:.95;u.pitch=1.1;speechSynthesis.cancel();speechSynthesis.speak(u);return true}catch(e){return false}}
+const say=w=>speak(w,'en');
 function modal(html){$('#mbox').innerHTML=html;$('#modal').classList.add('on')}
 const close=()=>$('#modal').classList.remove('on');
 
@@ -502,10 +543,10 @@ function renderMap(){newDay();
   let cur=null;
   for(let wi=0;wi<W.length&&!cur;wi++){if(!wkOpen(wi))break;const w=W[wi];for(const l of w.L)if(!S.done[l[0]]){cur=l[0];break}if(!cur&&!S.boss[w.id])cur='boss-'+w.id}
   const chestReady=!S.day.chest&&S.day.lessons>=2;
-  let h=`<div class="map waves"><div class="today"><h2>${T('Šodienas misija','Задание на сегодня')}</h2>
-  <div class="trow"><button class="tbtn warm" id="warm" ${S.day.warm?'disabled':''}><span class="e">🧮</span><span>${T(S.day.warm?'Iesildīšanās izdarīta!':'Iesildīšanās: 5 stabiņi','Разминка: 5 столбиков')}<span class="small"> ${S.day.warm?'✓':'+3 '+'🪙 +1 💎'}</span></span></button>
-  <button class="tbtn chest ${chestReady?'ready':''}" id="chest" ${S.day.chest?'disabled':''}><span class="e">${S.day.chest?'📭':'🎁'}</span><span>${T(S.day.chest?'Lāde atvērta':'Dienas lāde','Сундук дня')}<span class="small"> ${S.day.chest?'✓':Math.min(S.day.lessons,2)+'/2 '+(S.ru?'урока':'nodarb.')}</span></span></button></div>
-  <div class="small">${T(`Šodien nopelnīts ${S.day.coins}/${S.parent.limit} monētu`,`Сегодня монет: ${S.day.coins} из ${S.parent.limit}`)}</div></div>`;
+  let h=`<div class="map waves ${evNow()&&evNow().id==='xmas'?'snowing':''}"><div class="today"><h2>${T('Šodienas misija','Задание на сегодня')}</h2>
+  <div class="trow"><button class="tbtn warm" id="warm" ${S.day.warm?'disabled':''}><span class="e">🧮</span><span>${T(S.day.warm?'Iesildīšanās izdarīta!':'Iesildīšanās: 5 uzdevumi','Разминка: 5 заданий')}<span class="small"> ${S.day.warm?'✓':(topMiss()?(S.ru?'повторяем: ':'atkārtojam: ')+esc(S.ru?LES[topMiss()].ru:LES[topMiss()].lv):'+3 🪙 +1 💎')}</span></span></button>
+  <button class="tbtn chest ${chestReady?'ready':''}" id="chest" ${S.day.chest?'disabled':''}><span class="e">🎡</span><span>${T(S.day.chest?'Rats izgriezts':'Laimes rats','Колесо удачи')}<span class="small"> ${S.day.chest?'✓':Math.min(S.day.lessons,2)+'/2 '+(S.ru?'урока':'nodarb.')}</span></span></button></div>
+  <div class="small">${T(`Šodien nopelnīts ${S.day.coins}/${S.parent.limit} monētu`,`Сегодня монет: ${S.day.coins} из ${S.parent.limit}`)}</div>${bonusNote()}${tasksHTML()}</div>${eventHTML()}`;
   W.forEach((w,wi)=>{const open=wkOpen(wi);const nodes=[...w.L.map(l=>({id:l[0],l})),{id:'boss-'+w.id,boss:1}];
     const rows=nodes.length,H=rows*88;const pts=nodes.map((n,i)=>`${XS[i%6]},${i*88+44}`).join(' ');
     h+=`<div class="island ${open?'':'lock'}" style="background:${w.c}"><div class="hd"><span class="e">${w.e}</span><div><h2>${T(w.lv,w.ru)}</h2><div class="dates">${wi+1}. nedēļa · ${esc(fmt(w.from))} – ${w.to}</div></div></div>
@@ -524,13 +565,17 @@ function fmt(d){const[y,m,dd]=d.split('-');return `${+dd}. ${['janv.','febr.','m
 /* ---------- lesson engine ---------- */
 let P=null;
 function startLesson(id){const L=LES[id];if(!wkOpen(L.wi))return toast('🔒','Šī sala vēl ir aizslēgta','Этот остров ещё закрыт');
-  P={kind:'les',id,L,qs:L.g(),i:0,ok:0,combo:0,max:0};openPlay()}
+  P={kind:'les',id,L,qs:L.g().map(q=>(q.lid=id,q)),i:0,ok:0,combo:0,max:0};openPlay()}
 function startBoss(wid){const wi=W.findIndex(w=>w.id===wid),w=W[wi];
   if(!wkOpen(wi)||!bossOpen(w))return toast('🔒','Vispirms izej visas 5 nodarbības','Сначала пройди все 5 уроков');
-  const qs=shuf(w.L.flatMap(l=>shuf(l[4]()).slice(0,2).map(q=>(q.s=l[1],q))));P={kind:'boss',w,qs,i:0,ok:0,combo:0,max:0,hp:qs.length};openPlay()}
-function startWarm(){if(S.day.warm)return;P={kind:'warm',qs:many(colMix,5),i:0,ok:0,combo:0,max:0};openPlay()}
+  const qs=shuf(w.L.flatMap(l=>shuf(l[4]()).slice(0,2).map(q=>(q.s=l[1],q.lid=l[0],q))));P={kind:'boss',w,qs,i:0,ok:0,combo:0,max:0,hp:qs.length};openPlay()}
+function topMiss(){const t=Object.entries(S.miss||{}).filter(([k,v])=>LES[k]&&v>0&&wkOpen(LES[k].wi)).sort((x,y)=>y[1]-x[1])[0];return t?t[0]:null}
+function startWarm(){if(S.day.warm)return;const a=S.miss.colAdd||0,b=S.miss.colSub||0;const col=many(a>b+1?colAdd:b>a+1?colSub:colMix,3);const tm=topMiss();
+  const extra=tm?shuf(LES[tm].g()).slice(0,2).map(q=>(q.lid=tm,q)):many(colMix,2);P={kind:'warm',qs:shuf(col.concat(extra)),i:0,ok:0,combo:0,max:0};openPlay()}
+const mkey=q=>q.t==='col'?(q.op==='+'?'colAdd':'colSub'):(q.lid||'');
+function miss(q,d){const k=mkey(q);if(!k)return;S.miss[k]=Math.max(0,(S.miss[k]||0)+d)}
 function openPlay(){$('#play').classList.add('on');document.body.style.overflow='hidden';renderQ()}
-function quit(){$('#play').classList.remove('on');document.body.style.overflow='';P=null;renderAll()}
+function quit(){stopGame();$('#play').classList.remove('on');document.body.style.overflow='';P=null;renderAll()}
 function head(){const n=P.qs.length;
   let h=`<div class="phd"><button class="x" id="quit" aria-label="Iziet">✕</button><div class="prog"><i style="width:${P.i/n*100}%"></i></div><span class="combo">${P.combo>=2?'⚡x'+P.combo:''}</span></div><div class="pbody">`;
   if(P.kind==='boss'){h+=`<div class="boss" id="bossb"><span class="e">${P.w.boss}</span><div style="flex:1"><b>${esc(P.w.bossN)}</b><div class="hp">${Array.from({length:P.qs.length},(_,i)=>`<i class="${i<P.hp?'':'off'}"></i>`).join('')}</div></div></div>`}
@@ -541,8 +586,9 @@ function renderQ(){const q=P.qs[P.i];P.q=q;P.tries=0;P.inp='';
   if(q.t==='col'){h+=`<div class="qt">${T('Izrēķini stabiņā!','Посчитай в столбик!')}</div>${colHTML()}</div><div class="hint" id="hint" hidden></div><div class="fb" id="fb"></div>${padHTML()}`}
   else if(q.t==='num'){h+=`<div class="qt">${q.q}${q.ru?`<span class="ru">${q.ru}</span>`:''}</div>${q.pic?`<div class="pic">${q.pic}</div>`:''}</div><div class="ans" id="ans">&nbsp;</div><div class="fb" id="fb"></div>${padHTML()}`}
   else{if(!q._s){q._r=q.o[0];q.o=q.keep?q.o.slice().sort((a,b)=>a.localeCompare(b)):shuf(q.o);q._s=1}
-    h+=`<div class="qt">${q.q}${q.ru?`<span class="ru">${q.ru}</span>`:''}</div>${q.pic?`<div class="pic">${q.pic}</div>`:''}${q.say?`<button class="say" id="say">🔊 Listen</button>`:''}</div><div class="fb" id="fb"></div><div class="opts">${q.o.map((o,i)=>`<button class="opt ${q.emo?'emo':''}" data-o="${i}">${esc(o)}</button>`).join('')}</div>`}
+    h+=`<div class="qt">${q.q}${q.ru?`<span class="ru">${q.ru}</span>`:''}</div>${q.pic?`<div class="pic">${q.pic}</div>`:''}${q.say&&q.emo?`<button class="say" id="say">🔊 Listen</button>`:''}</div><div class="fb" id="fb"></div><div class="opts">${q.o.map((o,i)=>`<button class="opt ${q.emo?'emo':''}" data-o="${i}">${esc(o)}</button>`).join('')}</div>`}
   $('#play').innerHTML=h+'</div>';
+  if(q.say&&q.emo)setTimeout(()=>say(q.say),300);
   if(q.t==='col')colPaint()}
 const padHTML=()=>`<div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="del" aria-label="Dzēst">⌫</button><button data-k="0">0</button><button data-k="ok" class="okb" aria-label="Pārbaudīt">✓</button></div>`;
 function colHTML(){const{a,b,op}=P.q;const s=x=>String(x).padStart(2,' ').split('');const A=s(a),Bb=s(b);
@@ -565,7 +611,7 @@ function check(choice){const q=P.q;let right,val;
   else{val=q.o[choice];right=q._r}
   const ok=val===right;P.tries++;
   if(ok)return correct();
-  sBad();P.combo=0;
+  sBad();P.combo=0;if(P.tries===1)miss(q,1);
   if(q.t==='ch'){const b=document.querySelector(`[data-o="${choice}"]`);b.classList.add('bad');b.disabled=true}
   if(P.tries<2){$('#fb').className='fb bad';$('#fb').innerHTML=T('Gandrīz! Mēģini vēlreiz','Почти! Попробуй ещё');
     if(q.t==='col'){colPaint('bad');const hn=$('#hint');hn.hidden=false;hn.innerHTML='💡 '+colHint();P.inp=''}else if(q.t==='num'){$('#ans').className='ans bad';P.inp=''}
@@ -578,10 +624,10 @@ function check(choice){const q=P.q;let right,val;
   if(q.t==='ch')document.querySelectorAll('.opt').forEach(b=>{if(q.o[b.dataset.o]===right)b.classList.add('ok')});
   $('#fb').className='fb bad';$('#fb').innerHTML=T('Pareizā atbilde: '+esc(shown),'Правильный ответ');
   const pad=document.querySelector('.pad,.opts');const nx=document.createElement('button');nx.className='btn';nx.style.width='100%';nx.innerHTML=T('Tālāk ➜','Дальше');nx.onclick=next;pad.replaceWith(nx)}
-const subj=()=>P.kind==='les'?P.L.s:P.kind==='warm'?'mat':(P.q.s||'mat');
+const subj=()=>P.kind==='les'?P.L.s:(P.q.s||(P.q.lid&&LES[P.q.lid]?LES[P.q.lid].s:'mat'));
 function correct(){const q=P.q;P.lock=1;sOk();
   const first=P.tries===1;if(first){P.ok++;P.combo++;P.max=Math.max(P.max,P.combo);if(q.t==='col')S.colOk++;if(subj()==='en')S.enOk++}
-  stAdd(subj(),first);
+  stAdd(subj(),first);if(first)miss(q,-1);if(q.say)setTimeout(()=>say(q.say),200);else if(first&&Math.random()<.5)speak(pick(['Malacis!','Super!','Lieliski!','Pareizi!']),'lv');
   if(q.t==='col'){P.inp=String(colAns(q)).split('').reverse().join('');colPaint('ok')}
   if(q.t==='num')$('#ans').className='ans ok';
   if(q.t==='ch')document.querySelectorAll('.opt').forEach(b=>{if(q.o[b.dataset.o]===q._r)b.classList.add('ok')});
@@ -593,19 +639,21 @@ function correct(){const q=P.q;P.lock=1;sOk();
 function next(){P.lock=0;P.i++;if(P.i>=P.qs.length)return finish();renderQ()}
 function finish(){const n=P.qs.length,ok=P.ok,pct=ok/n;let h=`<div class="phd"><span></span></div><div class="pbody res">`;
   newDay();streakTick();S.maxCombo=Math.max(S.maxCombo,P.max);
-  if(P.kind==='warm'){S.day.warm=true;const c=addCoins(3+ok);S.gems+=1;S.xp+=10*ok+10;
+  if(P.kind==='warm'){S.day.warm=true;const c=addCoins(3+ok);S.gems+=1;S.xp+=10*ok+10;const evw=evNow();if(evw)S.ev[evw.id]=(S.ev[evw.id]||0)+1;
     h+=`<div style="font-size:70px">🧮</div><h1>${T('Iesildīšanās gatava!','Разминка готова!')}</h1><div class="small">${ok}/${n} ${T('pareizi ar 1. mēģinājumu','верно с первой попытки')}</div><div class="gain"><div>${C('+'+c)}</div><div>${G('+1')}</div><div>✨ +${10*ok+10} XP</div></div>`}
   else if(P.kind==='les'){const st=pct>=1?3:pct>=.75?2:pct>=.5?1:0;const prev=S.done[P.id];
     let coins=ok+(st===3?5:st===2?3:0)+(prev?0:5);const gems=2+(st===3?1:0);const xp=10*ok+20;
     const got=addCoins(coins);S.gems+=gems;S.xp+=xp;S.day.lessons++;
     S.done[P.id]={st:Math.max(st,prev?prev.st:0),best:Math.max(Math.round(pct*100),prev?prev.best:0),n:(prev?prev.n:0)+1,last:today()};
     if(S.pet.kind)S.pet.xp+=10;
+    let extra='';const drops=[];if(st>=1){S.tickets++;extra+=`<div>🎟️ +1</div>`;drops.push(dropSticker())}if(st===3)drops.push(dropSticker());
+    const evl=evNow();if(evl&&st){S.ev[evl.id]=(S.ev[evl.id]||0)+st;extra+=`<div>${evl.cur} +${st}</div>`}
     h+=`<div class="stars">${[1,2,3].map(i=>`<span class="${i<=st?'on':''}">⭐</span>`).join('')}</div><h1>${T(st===3?'Perfekti!':st>=2?'Ļoti labi!':st===1?'Labi!':'Pamēģini vēlreiz!',st===3?'Идеально!':st>=2?'Очень хорошо!':st===1?'Хорошо!':'Попробуй ещё раз!')}</h1>
-    <div class="small">${ok}/${n} ${T('pareizi ar pirmo mēģinājumu','верно с первой попытки')}</div><div class="gain"><div>${C('+'+got)}</div><div>${G('+'+gems)}</div><div>✨ +${xp} XP</div></div>`;
+    <div class="small">${ok}/${n} ${T('pareizi ar pirmo mēģinājumu','верно с первой попытки')}</div><div class="gain"><div>${C('+'+got)}</div><div>${G('+'+gems)}</div><div>✨ +${xp} XP</div>${extra}</div>${drops.length?`<div class="small">${T('Jaunas uzlīmes albumam!','Наклейки в альбом!')}</div><div class="alb">${drops.map(stkHTML).join('')}</div>`:''}`;
     if(got<coins)h+=`<div class="small">${T('Šodienas monētu limits sasniegts – kristāli un XP vēl krīt!','Дневной лимит монет достигнут, но кристаллы и опыт идут!')}</div>`;
     if(st===0)h+=`<div class="small">${T('Vajag vismaz 4 no 8, lai dabūtu zvaigzni.','Нужно хотя бы 4 из 8 для звезды.')}</div>`}
   else{const won=P.hp<=Math.floor(P.qs.length*.3);
-    if(won){const first=!S.boss[P.w.id];S.boss[P.w.id]=true;const got=addCoins(first?20:5);const gm=first?15:3;S.gems+=gm;S.xp+=150;
+    if(won){const first=!S.boss[P.w.id];S.boss[P.w.id]=true;S.tickets+=2;const evb=evNow();if(evb)S.ev[evb.id]=(S.ev[evb.id]||0)+5;const got=addCoins(first?20:5);const gm=first?15:3;S.gems+=gm;S.xp+=150;
       h+=`<div style="font-size:80px">🏆</div><h1>${T('Boss uzvarēts!','Босс побеждён!')}</h1><div class="small">${esc(P.w.bossN)} ${T('ir pieveikts. Nākamā sala ir atvērta!','повержен. Следующий остров открыт!')}</div><div class="gain"><div>${C('+'+got)}</div><div>${G('+'+gm)}</div><div>✨ +150 XP</div></div>`}
     else{S.xp+=10*ok;h+=`<div style="font-size:80px">${P.w.boss}</div><h1>${T('Boss vēl turas!','Босс ещё держится!')}</h1><div class="small">${T(`Vajag trāpīt ${Math.ceil(P.qs.length*.7)} reizes. Tu trāpīji ${ok}. Atkārto nodarbības un mēģini vēlreiz!`,`Нужно ${Math.ceil(P.qs.length*.7)} попаданий, у тебя ${ok}. Повтори уроки и попробуй снова!`)}</div>`}}
   const wasPet=!!S.pet.kind;checkAch();save();
@@ -614,15 +662,14 @@ function finish(){const n=P.qs.length,ok=P.ok,pct=ok/n;let h=`<div class="phd"><
   $('#play').innerHTML=h+'</div>';if(pct>=.75||P.kind==='boss'&&P.hp<=Math.floor(P.qs.length*.3)){sWin();confetti()}}
 
 /* ---------- chest ---------- */
-function openChest(){newDay();if(S.day.chest)return;if(S.day.lessons<2)return toast('🎁','Izej 2 nodarbības šodien, lai atvērtu lādi','Пройди 2 урока сегодня, чтобы открыть сундук');
-  S.day.chest=true;let r;if(Math.random()<.35){const c=addCoins(rnd(5,10));r=c?C('+'+c):G('+8');if(!c)S.gems+=8}else{const g=rnd(5,12);S.gems+=g;r=G('+'+g)}
-  const sb=S.streak.n>=3?Math.min(S.streak.n,10):0;if(sb)S.gems+=sb;save();
-  modal(`<div class="e chestA">🎁</div><h2>${T('Dienas lāde!','Сундук дня!')}</h2><div class="gain"><div>${r}</div>${sb?`<div>🔥 ${G('+'+sb)}</div>`:''}</div>${sb?`<div class="small">${T('Sērijas bonuss','Бонус за серию')}</div>`:''}<button class="btn y" data-close>${T('Forši!','Круто!')}</button>`);sWin();confetti();renderAll()}
+/* wheel lives in extras */
 
 /* ---------- pet ---------- */
 const PETS=['🐉','🦄','🦊','🐼','🐱','🐧','🐶','🐢'];
 const FOOD=[['🍪',3,15],['🍓',5,30],['🎂',10,70]];
 const ACC=[['🎀','bow',10],['🎩','hat',15],['🕶️','glasses',20],['👑','crown',40]];
+const ROOM=[['bed','🛏️','Gulta',20,'left:4%;bottom:6%'],['plant','🪴','Puķe',10,'right:4%;bottom:8%'],['ball','⚽','Bumba',10,'left:30%;bottom:4%'],['teddy','🧸','Lācītis',15,'right:27%;bottom:4%'],['pic','🖼️','Glezna',15,'left:6%;top:30%'],['lamp','💡','Lampa',15,'right:6%;top:30%'],['balloons','🎈','Baloni',10,'left:24%;top:32%'],['tv','📺','Televizors',30,'right:5%;top:50%'],['castle','🏰','Pils',40,'left:3%;top:52%']];
+const accAll=()=>ACC.concat(EV.flatMap(e=>e.items.filter(i=>i[0]==='acc').map(i=>[i[2],i[1],0])));
 function petStage(){const x=S.pet.xp;return x>=300?3:x>=100?2:1}
 function renderPet(){let h='<div class="pane">';
   if(!S.pet.kind){const ready=lessonsDone()>=3;
@@ -631,15 +678,18 @@ function renderPet(){let h='<div class="pane">';
   else{const st=petStage(),sz=[0,90,130,170][st];const happy=S.pet.fed===today()||S.day.lessons>0;
     const lines=happy?[['Tu esi gudra! Man ļoti patīk mācīties kopā!','Ты умница! Мне нравится учиться вместе!'],['Mmm, garšīgi! Paldies!','Ммм, вкусно! Спасибо!'],['Vēl viena nodarbība, un es izaugšu!','Ещё урок, и я подрасту!']]:[['Man garlaicīgi… Izejam vienu nodarbību?','Мне скучно… Пройдём урок?'],['Es esmu izsalcis!','Я проголодался!']];
     const l=pick(lines);const next=st===1?100:st===2?300:null;
-    h+=`<div class="petbox"><div class="bubble">${T(l[0],l[1])}</div><div class="pet" style="font-size:${sz}px">${S.acc?`<span class="acc">${ACC.find(a=>a[1]===S.acc)?.[0]||''}</span>`:''}${S.pet.kind}${st===3?'<div style="font-size:.25em">✨✨✨</div>':''}</div><div class="petname">${esc(S.pet.name||'Draugs')} · ${T(['','Mazulis','Pusaudzis','Super!'][st],['','Малыш','Подросток','Супер!'][st])}</div></div>
+    h+=`<div class="petbox">${ROOM.filter(r=>S.room.includes(r[0])).map(r=>`<span class="ri" style="${r[4]}">${r[1]}</span>`).join('')}<div class="bubble">${T(l[0],l[1])}</div><div class="pet" data-petsay="${esc(l[0])}" role="button" tabindex="0" style="font-size:${sz}px">${S.acc?`<span class="acc">${accAll().find(a=>a[1]===S.acc)?.[0]||''}</span>`:''}${S.pet.kind}${st===3?'<div style="font-size:.25em">✨✨✨</div>':''}</div><div class="petname">${esc(S.pet.name||'Draugs')} · ${T(['','Mazulis','Pusaudzis','Super!'][st],['','Малыш','Подросток','Супер!'][st])}</div></div>
     <div class="card"><h3>${T('Augšana','Рост')}</h3><div class="bar"><i style="width:${next?Math.min(100,S.pet.xp/next*100):100}%;background:linear-gradient(90deg,#7cf29c,#36d6ff)"></i></div><div class="small">${next?`${S.pet.xp}/${next}`:T('Pilnībā izaudzis!','Полностью вырос!')} · ${T('+10 par katru nodarbību','+10 за каждый урок')}</div></div>
     <div class="card"><h3>${T('Pabaro','Покорми')}</h3><div class="grid">${FOOD.map(f=>`<button class="item" data-feed="${f[0]}"><span class="e">${f[0]}</span><span class="p">${G(f[1])}</span><span class="small">+${f[2]} XP</span></button>`).join('')}</div></div>
-    <div class="card"><h3>${T('Aksesuāri','Аксессуары')}</h3><div class="grid">${ACC.map(a=>{const own=S.own.includes('acc-'+a[1]);return `<button class="item ${S.acc===a[1]?'use':own?'own':''}" data-acc="${a[1]}"><span class="e">${a[0]}</span>${own?`<span class="small">${S.acc===a[1]?T('Uzvilkts','Надето'):T('Uzvilkt','Надеть')}</span>`:`<span class="p">${G(a[2])}</span>`}</button>`}).join('')}</div></div>
+    <div class="card"><h3>${T('Istaba','Комната')}</h3><div class="grid">${ROOM.map(r=>{const own=S.room.includes(r[0]);return `<button class="item ${own?'own':''}" data-room="${r[0]}" ${own?'disabled':''}><span class="e">${r[1]}</span><span>${r[2]}</span>${own?`<span class="small">✓</span>`:`<span class="p">${G(r[3])}</span>`}</button>`}).join('')}</div></div>
+    <div class="card"><h3>${T('Aksesuāri','Аксессуары')}</h3><div class="grid">${accAll().filter(a=>a[2]||S.own.includes('acc-'+a[1])).map(a=>{const own=S.own.includes('acc-'+a[1]);return `<button class="item ${S.acc===a[1]?'use':own?'own':''}" data-acc="${a[1]}"><span class="e">${a[0]}</span>${own?`<span class="small">${S.acc===a[1]?T('Uzvilkts','Надето'):T('Uzvilkt','Надеть')}</span>`:`<span class="p">${G(a[2])}</span>`}</button>`}).join('')}</div></div>
     <div class="card"><h3>${T('Vārds','Имя')}</h3><input class="fld" id="petname" maxlength="16" value="${esc(S.pet.name)}" placeholder="Pūkainītis"></div>`}
   $('#v-pet').innerHTML=h+'</div>'}
 
 /* ---------- shop ---------- */
 const SKINS=[['sea','🌊','Okeāns',0],['snow','❄️','Ziema',25],['candy','🍭','Konfektes',40],['jungle','🌴','Džungļi',40],['space','🚀','Kosmoss',60]];
+const evOwned=k=>EV.flatMap(e=>e.items.filter(i=>i[0]===k&&S.own.includes(k+'-'+i[1])).map(i=>[i[1],i[2],i[3],0]));
+const skinList=()=>SKINS.concat(evOwned('skin'));const frameList=()=>FRAMES.concat(evOwned('frame'));
 const FRAMES=[['','⚪','Bez rāmja',0],['gold','🥇','Zelts',15],['ice','🧊','Ledus',20],['fire','🔥','Uguns',25],['rainbow','🌈','Varavīksne',35],['galaxy','🌌','Galaktika',50]];
 function renderShop(){const free=S.coins;let h=`<div class="pane"><h2 class="sec">${T('Īstās balvas','Настоящие награды')}</h2><div class="card"><div class="small">${T('Krāj monētas un apmaini tās pie mammas vai tēta!','Копи монеты и меняй их у мамы или папы!')}</div><div class="grid" style="margin-top:10px">`;
   for(const r of S.parent.rewards){const can=free>=r.p;h+=`<div class="item"><span class="e">${esc(r.e)}</span><span>${esc(r.n)}</span><span class="p">${C(r.p)}</span><button class="btn sm ${can?'g':'w'}" data-want="${esc(r.id)}" ${can?'':'disabled'}>${can?T('Gribu!','Хочу!'):T('Vēl '+(r.p-free),'Не хватает '+(r.p-free))}</button></div>`}
@@ -647,12 +697,12 @@ function renderShop(){const free=S.coins;let h=`<div class="pane"><h2 class="sec
   const rq=S.req.slice().reverse().slice(0,8);
   if(rq.length){h+=`<h3 style="margin-top:14px">${T('Mani pieprasījumi','Мои запросы')}</h3>`+rq.map(r=>`<div class="req"><span class="e">${esc(r.e)}</span><div><b>${esc(r.n)}</b><div class="small">${C(r.p)}</div></div><span class="s ${r.s}">${r.s==='wait'?T('Gaida apstiprinājumu','Ждёт подтверждения'):r.s==='given'?T('Saņemts! 🎉','Получено!'):T('Atteikts, monētas atgrieztas','Отказано, монеты вернулись')}</span></div>`).join('')}
   if(S.held)h+=`<div class="small" style="margin-top:6px">${T(`Rezervēts: ${S.held} monētas`,`Заморожено: ${S.held} монет`)}</div>`;
-  h+=`</div><h2 class="sec">${T('Spēles lietas','Игровые вещи')}</h2><div class="card"><h3>${T('Kartes izskats','Вид карты')}</h3><div class="grid">${SKINS.map(s=>shopItem('skin',s,S.skin===s[0])).join('')}</div>
-  <h3 style="margin-top:12px">${T('Avatara rāmis','Рамка аватара')}</h3><div class="grid">${FRAMES.map(s=>shopItem('frame',s,S.frame===s[0])).join('')}</div></div></div>`;
+  h+=`</div><h2 class="sec">${T('Spēles lietas','Игровые вещи')}</h2><div class="card"><h3>${T('Kartes izskats','Вид карты')}</h3><div class="grid">${skinList().map(s=>shopItem('skin',s,S.skin===s[0])).join('')}</div>
+  <h3 style="margin-top:12px">${T('Avatara rāmis','Рамка аватара')}</h3><div class="grid">${frameList().map(s=>shopItem('frame',s,S.frame===s[0])).join('')}</div></div></div>`;
   $('#v-shop').innerHTML=h}
 function shopItem(kind,[id,e,n,p],on){const own=p===0||S.own.includes(kind+'-'+id)||(kind==='skin'&&S.own.includes(id));
   return `<button class="item ${on?'use':own?'own':''}" data-buy="${kind}:${id}"><span class="e">${e}</span><span>${n}</span>${own?`<span class="small">${on?T('Izmanto','Используется'):T('Izvēlēties','Выбрать')}</span>`:`<span class="p">${G(p)}</span>`}</button>`}
-function buy(kind,id){const list=kind==='skin'?SKINS:FRAMES;const it=list.find(x=>x[0]===id);const key=kind+'-'+id;const own=it[3]===0||S.own.includes(key)||(kind==='skin'&&S.own.includes(id));
+function buy(kind,id){const list=kind==='skin'?skinList():frameList();const it=list.find(x=>x[0]===id);const key=kind+'-'+id;const own=it[3]===0||S.own.includes(key)||(kind==='skin'&&S.own.includes(id));
   if(!own){if(S.gems<it[3])return toast('💎',`Vajag vēl ${it[3]-S.gems} kristālus`,`Не хватает ${it[3]-S.gems} кристаллов`);S.gems-=it[3];S.own.push(key);sWin();toast(it[1],'Nopirkts!','Куплено!')}
   if(kind==='skin')S.skin=id;else S.frame=id;save();renderAll()}
 function want(rid){const r=S.parent.rewards.find(x=>x.id===rid);if(!r||S.coins<r.p)return;
@@ -668,7 +718,7 @@ function renderMe(){const L=lvl(),t=title(L.n);let h=`<div class="pane"><div cla
   <h3 style="margin-top:12px">${T('Fona krāsa','Цвет фона')}</h3><div class="pick">${BGS.map(c=>`<button data-bg="${c}" class="sw ${S.bg===c?'on':''}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div></div>
   <div class="card"><h3>${T('Sasniegumi','Достижения')} ${S.ach.length}/${ACH.length}</h3><div class="ach">${ACH.map(a=>`<div class="${S.ach.includes(a[0])?'got':''}"><span class="e">${a[1]}</span>${T(a[2],a[3])}</div>`).join('')}</div></div>
   <div class="card"><h3>${T('Mani priekšmeti','Мои предметы')}</h3>${statRows()}</div>
-  <div class="card"><button class="btn w" id="ruT" style="width:100%">${S.ru?'Paslēpt krievu tekstu':'Rādīt krievu tekstu (RU)'}</button><button class="btn w" id="toParent" style="width:100%;margin-top:10px">🔒 Vecākiem · Для родителей</button></div></div>`;
+  <div class="card"><button class="btn w" id="sndT" style="width:100%;margin-bottom:10px">${S.snd!==false?'🔊 Skaņa ieslēgta':'🔇 Skaņa izslēgta'}</button><button class="btn w" id="ruT" style="width:100%">${S.ru?'Paslēpt krievu tekstu':'Rādīt krievu tekstu (RU)'}</button><button class="btn w" id="toParent" style="width:100%;margin-top:10px">🔒 Vecākiem · Для родителей</button></div></div>`;
   $('#v-me').innerHTML=h}
 function statRows(){const ks=Object.keys(SUB).filter(k=>S.st[k]);if(!ks.length)return `<div class="small">${T('Izej pirmo nodarbību!','Пройди первый урок!')}</div>`;
   return ks.map(k=>{const x=S.st[k],p=Math.round(x.ok/x.n*100);return `<div class="srow"><span>${SUB[k].e} ${S.ru?SUB[k].ru:SUB[k].lv}</span><div class="bar"><i style="width:${p}%;background:${SUB[k].c}"></i></div><span>${p}%</span></div>`}).join('')}
@@ -681,17 +731,19 @@ function renderParent(){let h='<div class="pane">';
   if(!parentOK){const title=pinStage==='new'?'Придумайте PIN из 4 цифр':pinStage==='again'?'Повторите PIN':'Введите PIN родителя';
     h+=`<div class="card" style="text-align:center"><h2>🔒 ${title}</h2><div class="small">Здесь вы настраиваете награды и подтверждаете обмены. PIN защищает от случайных нажатий, это не банковская защита.</div><div class="pinpad">${[0,1,2,3].map(i=>`<i class="${i<pinBuf.length?'f':''}"></i>`).join('')}</div><div class="pad" id="ppad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-p="${n}">${n}</button>`).join('')}<button data-p="del">⌫</button><button data-p="0">0</button><button data-p="back" class="okb">✕</button></div>${pinStage==='enter'?`<button class="btn w sm" id="forgot" style="margin-top:12px">Забыли PIN?</button>`:''}</div></div>`;
     $('#v-parent').innerHTML=h;return}
-  const P_=S.parent;const wait=S.req.filter(r=>r.s==='wait');
+  const P_=S.parent;const wait=S.req.filter(r=>r.s==='wait');const tw=S.tlog.filter(x=>x.s==='wait');
   h+=`<h2 class="sec">Родительский режим</h2>
-  <div class="card"><h2>Запросы ${wait.length?`(${wait.length})`:''}</h2>${wait.length?wait.map(r=>`<div class="req"><span class="e">${esc(r.e)}</span><div><b>${esc(r.n)}</b><div class="small">${C(r.p)} · ${esc(r.t)}</div></div><span style="margin-left:auto;display:flex;gap:6px"><button class="btn g sm" data-give="${esc(r.id)}">Выдано</button><button class="btn r sm" data-deny="${esc(r.id)}">Отказать</button></span></div>`).join(''):'<div class="small">Новых запросов нет.</div>'}
+  <div class="card"><h2>Запросы ${wait.length+tw.length?`(${wait.length+tw.length})`:''}</h2>${tw.map(x=>`<div class="req"><span class="e">${esc(x.e)}</span><div><b>${esc(x.n)}</b><div class="small">Задание · +${x.c} ${C('')} · ${esc(x.d)}</div></div><span style="margin-left:auto;display:flex;gap:6px"><button class="btn g sm" data-tok="${esc(x.id)}">Сделано</button><button class="btn r sm" data-tno="${esc(x.id)}">Нет</button></span></div>`).join('')}${wait.length||tw.length?wait.map(r=>`<div class="req"><span class="e">${esc(r.e)}</span><div><b>${esc(r.n)}</b><div class="small">${C(r.p)} · ${esc(r.t)}</div></div><span style="margin-left:auto;display:flex;gap:6px"><button class="btn g sm" data-give="${esc(r.id)}">Выдано</button><button class="btn r sm" data-deny="${esc(r.id)}">Отказать</button></span></div>`).join(''):(tw.length?'':'<div class="small">Новых запросов нет.</div>')}
   ${S.req.filter(r=>r.s!=='wait').slice(-5).reverse().map(r=>`<div class="req"><span class="e">${esc(r.e)}</span><div>${esc(r.n)}<div class="small">${esc(r.t)}</div></div><span class="s ${r.s}">${r.s==='given'?'выдано':'отказ'}</span></div>`).join('')}</div>
   <div class="card"><h2>Магазин наград</h2><div class="small">Эмодзи, название (как увидит ребёнок) и цена в монетах. За урок обычно 8–18 монет.</div><div id="rlist">${P_.rewards.map(r=>`<div class="prow" data-rid="${esc(r.id)}"><input class="e" value="${esc(r.e)}" maxlength="4" aria-label="Эмодзи"><input class="n" value="${esc(r.n)}" maxlength="40" aria-label="Название"><input class="p" type="number" min="1" max="9999" value="${r.p}" aria-label="Цена"><button class="btn r sm" data-del="${esc(r.id)}" aria-label="Удалить">✕</button></div>`).join('')}</div>
   <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn w sm" id="radd">+ Добавить награду</button><button class="btn g sm" id="rsave">Сохранить</button></div></div>
+  <div class="card"><h2>Задания от мамы</h2><div class="small">София видит их на карте и нажимает «Izdarīju!», а вы подтверждаете здесь. Монеты за задания не входят в дневной лимит. Галочка «каждый день» значит, что задание повторяется ежедневно.</div><div id="tlist">${P_.tasks.map(t=>`<div class="prow" data-tid="${esc(t.id)}"><input class="e" value="${esc(t.e)}" maxlength="4" aria-label="Эмодзи"><input class="n" value="${esc(t.n)}" maxlength="40" aria-label="Задание"><input class="p" type="number" min="1" max="999" value="${t.c}" aria-label="Монеты"><label class="small" style="display:flex;gap:4px;align-items:center"><input type="checkbox" class="d" ${t.daily?'checked':''}>каждый день</label><button class="btn r sm" data-tdel="${esc(t.id)}" aria-label="Удалить">✕</button></div>`).join('')}</div>
+  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn w sm" id="tadd">+ Добавить задание</button><button class="btn g sm" id="tsave">Сохранить</button></div></div>
   <div class="card"><h2>Лимит монет в день</h2><div style="display:flex;gap:10px;align-items:center"><input type="range" id="lim" min="20" max="150" step="5" value="${P_.limit}" style="flex:1"><b id="limv">${P_.limit}</b></div><div class="small">Сверх лимита ребёнок получает только кристаллы и опыт. Сегодня заработано: ${S.day.coins}.</div></div>
-  <div class="card"><h2>Бонус от родителей</h2><div class="small">Например, за хорошую оценку в e-klase или помощь дома. Не учитывается в дневном лимите.</div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">${[10,20,50].map(n=>`<button class="btn y sm" data-bonus="${n}">+${n} ${C('')}</button>`).join('')}</div></div>
+  <div class="card"><h2>Бонус за оценки и помощь</h2><div class="small">Не учитывается в дневном лимите. София увидит на карте, за что получила бонус.</div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">${[[30,'Atzīme 100% / A'],[20,'Atzīme 90%+'],[10,'Atzīme 80%+'],[10,'Palīdzēja mājās'],[50,'Super nedēļa']].map(([n,w])=>`<button class="btn y sm" data-bonus="${n}" data-why="${w}">${w}: +${n}</button>`).join('')}</div><div class="small" style="margin-top:6px">e-klase: 100%/A → +30, 90% → +20, 80% → +10</div></div>
   <div class="card"><h2>Прогресс</h2><div class="small">Монет: ${S.coins} (заморожено ${S.held}) · всего заработано ${S.earned} · кристаллов ${S.gems} · серия ${S.streak.n} дн. · уроков пройдено ${lessonsDone()} из ${Object.keys(LES).length} · боссов ${Object.keys(S.boss).length} · столбиков верно: ${S.colOk}</div>
   ${Object.keys(SUB).filter(k=>S.st[k]).map(k=>{const x=S.st[k],p=Math.round(x.ok/x.n*100);return `<div class="srow"><span>${SUB[k].ru}</span><div class="bar"><i style="width:${p}%;background:${SUB[k].c}"></i></div><span>${p}%</span></div>`}).join('')}
-  ${weak()}</div>
+  ${weak()}${missLine()}</div>
   <div class="card"><h2>Настройки</h2><label style="display:flex;gap:10px;align-items:center;font-weight:800;min-height:44px"><input type="checkbox" id="openall" ${P_.open?'checked':''} style="width:24px;height:24px"> Открыть все острова сразу (иначе по датам или после босса)</label>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn w sm" id="chpin">Сменить PIN</button><button class="btn r sm" id="reset">Сбросить весь прогресс</button><button class="btn sm" id="pexit">Выйти</button></div></div>
   <div class="card"><h2>Резервная копия</h2><div class="small">Прогресс хранится только в этом телефоне. Чтобы перенести на другой телефон или подстраховаться, скопируйте код и сохраните его в заметках. Чтобы восстановить, вставьте код и нажмите «Восстановить».</div><textarea class="fld" id="bk" rows="3" style="margin-top:8px;font-size:13px" aria-label="Код"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn w sm" id="bkcopy">Скопировать код</button><button class="btn y sm" id="bkload">Восстановить из кода</button></div></div></div>`;
@@ -708,12 +760,104 @@ let pinStage2='';
 function forgot(){const a=rnd(13,19),b=rnd(6,9);modal(`<h2>Сброс PIN</h2><div>Чтобы сбросить PIN, решите пример для взрослых:</div><div class="big">${a} × ${b} = ?</div><input class="fld" id="fg" inputmode="numeric" aria-label="Ответ"><button class="btn" id="fgok" data-a="${a*b}">Сбросить PIN</button><button class="btn w" data-close>Отмена</button>`)}
 function saveRewards(){const rows=[...document.querySelectorAll('#rlist .prow')];S.parent.rewards=rows.map(r=>({id:r.dataset.rid,e:r.querySelector('.e').value.trim()||'🎁',n:r.querySelector('.n').value.trim()||'Награда',p:Math.max(1,Math.min(9999,parseInt(r.querySelector('.p').value)||1))}));save()}
 
+/* ---------- extras: events ---------- */
+const EV=[
+ {id:'xmas',from:'2026-12-12',to:'2027-01-06',lv:'Ziemassvētku brīnums',ru:'Рождественское чудо',e:'🎄',cur:'🍪',curLv:'piparkūkas',curRu:'пряники',items:[['skin','xmas','🎄','Svētku karte',10],['frame','xmas','🎁','Svētku rāmis',15],['acc','bell','🔔','Zvaniņš',20]]},
+ {id:'easter',from:'2027-03-22',to:'2027-04-05',lv:'Lieldienu olu medības',ru:'Пасхальная охота за яйцами',e:'🐣',cur:'🥚',curLv:'olas',curRu:'яйца',items:[['skin','easter','🐣','Lieldienu karte',10],['frame','easter','🌷','Pavasara rāmis',15],['acc','bunny','🐰','Zaķītis',20]]}];
+const evNow=()=>EV.find(e=>today()>=e.from&&today()<=e.to);
+function eventHTML(){const ev=evNow();if(!ev)return '';const have=S.ev[ev.id]||0;
+  return `<div class="today ev"><h2>${ev.e} ${T(ev.lv,ev.ru)}</h2><div class="small">${T(`Līdz ${fmt(ev.to)}! Krāj ${ev.curLv}: par katru zvaigzni nodarbībā, iesildīšanos un bosu.`,`До ${fmt(ev.to)}! Собирай ${ev.curRu}: за звёзды в уроках, разминку и босса.`)}</div><div class="tix">${ev.cur} ${have}</div>
+  <div class="grid">${ev.items.map(([k,id,e,n,p])=>{const own=S.own.includes(k+'-'+id);return `<button class="item" data-evbuy="${ev.id}:${k}:${id}"><span class="e">${e}</span><span>${n}</span><span class="small">${own?T('Ir tev! Uzvilkt','Есть! Надеть'):ev.cur+' '+p}</span></button>`}).join('')}</div></div>`}
+function evBuy(code){const[eid,k,id]=code.split(':');const ev=EV.find(e=>e.id===eid);const it=ev.items.find(i=>i[0]===k&&i[1]===id);const key=k+'-'+id;
+  if(!S.own.includes(key)){const have=S.ev[eid]||0;if(have<it[4])return toast(ev.cur,`Vajag vēl ${it[4]-have}`,`Нужно ещё ${it[4]-have}`);S.ev[eid]=have-it[4];S.own.push(key);sWin();confetti();toast(it[2],'Tavs!','Твоё!')}
+  if(k==='skin')S.skin=id;else if(k==='frame')S.frame=id;else S.acc=id;save();renderAll()}
+
+/* ---------- extras: stickers ---------- */
+const ALB=[
+ {id:'lv',lv:'Latvijas dzīvnieki',ru:'Животные Латвии',s:[['🦌','Briedis',0],['🦊','Lapsa',0],['🐿️','Vāvere',0],['🦔','Ezis',0],['🐸','Varde',0],['🐝','Bite',0],['🐟','Zivs',0],['🦢','Gulbis',0],['🐺','Vilks',1],['🦫','Bebrs',1],['🦉','Pūce',1],['🦅','Ērglis',2]]},
+ {id:'sp',lv:'Kosmoss',ru:'Космос',s:[['☀️','Saule',0],['🌍','Zeme',0],['🌙','Mēness',0],['⭐','Zvaigzne',0],['🚀','Raķete',0],['🛰️','Satelīts',0],['🔭','Teleskops',0],['☄️','Komēta',0],['🪐','Saturns',1],['👩‍🚀','Astronaute',1],['🌌','Galaktika',1],['👽','Citplanētietis',2]]},
+ {id:'dn',lv:'Dinozauri',ru:'Динозавры',s:[['🦕','Diplodoks',0],['🦴','Kauls',0],['🥚','Dino ola',0],['🌋','Vulkāns',0],['🦎','Ķirzaka',0],['🐢','Bruņurupucis',0],['🐊','Krokodils',0],['🌿','Paparde',0],['🦖','T-rekss',1],['🪨','Fosilija',1],['🐲','Pūķis',1],['👑','Dino karalis',2]]}];
+const STK=ALB.flatMap(a=>a.s.map((x,i)=>({id:a.id+i,a:a.id,e:x[0],n:x[1],r:x[2]})));
+function dropSticker(){const r=Math.random();const rar=r<.06?2:r<.3?1:0;const s=pick(STK.filter(x=>x.r===rar));const had=S.stk[s.id]||0;S.stk[s.id]=had+1;if(had)S.gems+=2;
+  const a=ALB.find(x=>x.id===s.a);if(!had&&a.s.every((_,i)=>S.stk[a.id+i])){S.gems+=30;setTimeout(()=>toast('📒',`Kolekcija „${a.lv}” pilna! +30 💎`,'Коллекция собрана!'),1500)}return{s,dup:had>0}}
+const stkHTML=d=>`<div class="stk r${d.s.r}"><span class="e">${d.s.e}</span><b>${esc(d.s.n)}</b><span class="small">${d.dup?T('Dublikāts: +2 💎','Повтор: +2 💎'):d.s.r===2?T('LEĢENDĀRA!','ЛЕГЕНДАРНАЯ!'):d.s.r===1?T('Reta!','Редкая!'):T('Jauna!','Новая!')}</span></div>`;
+
+/* ---------- extras: wheel of fortune ---------- */
+const WH=[['g',5],['c',5],['g',8],['t',1],['g',12],['s',1],['c',10],['g',25]];
+const WHW=[18,12,16,10,12,12,8,4];
+const whLab=w=>w[0]==='g'?'💎'+w[1]:w[0]==='c'?'🪙'+w[1]:w[0]==='t'?'🎟️':'🃏';
+function wheelSVG(){const n=WH.length,cs=['#ff5d73','#ffc21a','#36d6ff','#7cf29c','#c9b6ff','#ff9f1c','#ff8fab','#0a6fd1'];let p='';
+  for(let i=0;i<n;i++){const a0=i/n*2*Math.PI-Math.PI/2,a1=(i+1)/n*2*Math.PI-Math.PI/2,am=(a0+a1)/2;const tx=100+62*Math.cos(am),ty=100+62*Math.sin(am);
+    p+=`<path d="M100 100 L${100+95*Math.cos(a0)} ${100+95*Math.sin(a0)} A95 95 0 0 1 ${100+95*Math.cos(a1)} ${100+95*Math.sin(a1)}Z" fill="${cs[i]}" stroke="#fff" stroke-width="3"/><text x="${tx}" y="${ty}" font-size="16" font-weight="900" text-anchor="middle" dominant-baseline="middle" transform="rotate(${am*180/Math.PI+90} ${tx} ${ty})">${whLab(WH[i])}</text>`}
+  return `<div class="wheel"><div class="ptr">▼</div><svg id="wh" viewBox="0 0 200 200">${p}<circle cx="100" cy="100" r="16" fill="#fff" stroke="#1d2340" stroke-width="4"/></svg></div>`}
+function openChest(){newDay();if(S.day.chest)return;if(S.day.lessons<2)return toast('🎡','Izej 2 nodarbības šodien, lai grieztu ratu','Пройди 2 урока сегодня, чтобы крутить колесо');
+  modal(`<h2>${T('Laimes rats!','Колесо удачи!')}</h2>${wheelSVG()}<button class="btn y" id="spin">${T('Griezt!','Крутить!')}</button>`)}
+function spin(){newDay();if(S.day.chest)return;S.day.chest=true;let r=Math.random()*WHW.reduce((a,b)=>a+b),i=0;while(r>WHW[i]){r-=WHW[i];i++}
+  const n=WH.length,deg=360*5+(360-(i+.5)*360/n);const svg=$('#wh');$('#spin').disabled=true;svg.style.transition='transform 3.2s cubic-bezier(.17,.67,.2,1)';requestAnimationFrame(()=>requestAnimationFrame(()=>svg.style.transform=`rotate(${deg}deg)`));
+  let tick=0;const ti=setInterval(()=>{if(++tick>20)return clearInterval(ti);beep(500+tick*20,.03,'square',.03)},140);
+  const w=WH[i];let res;
+  if(w[0]==='g'){S.gems+=w[1];res=G('+'+w[1])}else if(w[0]==='c'){const c=addCoins(w[1]);if(c)res=C('+'+c);else{S.gems+=8;res=G('+8')}}else if(w[0]==='t'){S.tickets++;res='🎟️ +1'}else{const d=dropSticker();res=d.s.e+' '+esc(d.s.n)}
+  const sb=S.streak.n>=3?Math.min(S.streak.n,10):0;if(sb)S.gems+=sb;checkAch();save();
+  setTimeout(()=>{const sp=$('#spin');if(!sp)return;sp.insertAdjacentHTML('afterend',`<div class="gain"><div>${res}</div>${sb?`<div>🔥 ${G('+'+sb)}</div>`:''}</div>${sb?`<div class="small">${T('Sērijas bonuss','Бонус за серию')}</div>`:''}<button class="btn g" data-close>${T('Forši!','Круто!')}</button>`);sp.remove();sWin();confetti();renderAll()},3400)}
+
+/* ---------- extras: tasks from mom & bonus note ---------- */
+function taskState(t){const l=S.tlog.filter(x=>x.tid===t.id&&x.s!=='no'&&(t.daily?x.d===today():true));return l.length?l[l.length-1].s:''}
+function tasksHTML(){const ts=S.parent.tasks||[];if(!ts.length)return '';
+  return `<div><h3 style="margin-top:4px">${T('Mammas uzdevumi','Задания от мамы')}</h3>${ts.map(t=>{const st=taskState(t);return `<div class="task"><span class="e">${esc(t.e)}</span><span>${esc(t.n)} <span class="small">+${t.c} 🪙</span></span><span class="sp">${st==='ok'?'<b style="color:#16b97c;font-size:22px">✓</b>':st==='wait'?`<span class="small">${T('Gaida mammu','Ждёт маму')}</span>`:`<button class="btn g sm" data-tdone="${esc(t.id)}">${T('Izdarīju!','Сделала!')}</button>`}</span></div>`}).join('')}</div>`}
+function bonusNote(){const b=(S.bonus||[]).filter(x=>x.t===today());if(!b.length)return '';return b.map(x=>`<div class="bonusnote">🎉 ${T(`Bonuss no mammas: +${x.n} monētas${x.w?' – '+esc(x.w):''}`,'Бонус от мамы!')}</div>`).join('')}
+function saveTasks(){const rows=[...document.querySelectorAll('#tlist .prow')];if(!rows.length&&!S.parent.tasks.length)return;S.parent.tasks=rows.map(r=>({id:r.dataset.tid,e:r.querySelector('.e').value.trim()||'⭐',n:r.querySelector('.n').value.trim()||'Uzdevums',c:Math.max(1,Math.min(999,parseInt(r.querySelector('.p').value)||1)),daily:r.querySelector('.d').checked?1:0}));save()}
+const MISSN={colAdd:'Сложение в столбик',colSub:'Вычитание в столбик'};
+function missLine(){const m=Object.entries(S.miss||{}).filter(([k,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,4);if(!m.length)return '';
+  return `<h3 style="margin-top:10px">Частые ошибки (их игра подкидывает в разминку)</h3>`+m.map(([k,v])=>`<div class="small">• ${esc(MISSN[k]||(LES[k]?LES[k].ru:k))}: ${v}</div>`).join('')}
+
+/* ---------- extras: mini-games ---------- */
+let GM=null;
+function stopGame(){if(GM){clearInterval(GM.t1);clearInterval(GM.t2)}GM=null}
+const MG=[['stars','🌠','Zvaigžņu lietus','Звёздный дождь'],['bub','🫧','Burbuļi','Пузыри'],['fast','⚡','Ātrais rēķins','Быстрый счёт']];
+function startGame(id){if(S.tickets<1)return toast('🎟️','Vajag biļeti: izej nodarbību!','Нужен билет: пройди урок!');stopGame();S.tickets--;save();
+  P={kind:'game'};$('#play').classList.add('on');document.body.style.overflow='hidden';GM={id,score:0,left:30};
+  const tip={stars:T('Ķer zvaigznes, nespied akmeņus!','Лови звёзды, не трогай камни!'),bub:T('Spied burbuli ar pareizo atbildi!','Жми пузырь с правильным ответом!'),fast:T('Atrisini pēc iespējas vairāk!','Реши как можно больше!')}[id];
+  $('#play').innerHTML=`<div class="phd"><button class="x" id="quit" aria-label="Iziet">✕</button><div class="prog"><i id="gt" style="width:100%;transition:none"></i></div><span class="combo" id="gs">0</span></div><div class="pbody"><div class="small" style="text-align:center">${tip}</div><div class="qcard" id="gq" ${id==='stars'?'hidden':''}></div><div class="arena ${id==='fast'?'flat':''}" id="ar"></div></div>`;
+  GM.t1=setInterval(()=>{if(!GM)return;GM.left-=.1;const g=$('#gt');if(g)g.style.width=Math.max(0,GM.left/30*100)+'%';if(GM.left<=0)endGame()},100);
+  ({stars:gStars,bub:gBub,fast:gFast})[id]()}
+function gStars(){GM.t2=setInterval(()=>{const a=$('#ar');if(!a||!GM)return;const b=document.createElement('button');const rock=Math.random()<.22;b.className='fall';b.textContent=rock?'🪨':pick(['⭐','🌟']);b.dataset.g=rock?'rock':'star';b.style.left=rnd(2,78)+'%';b.style.animationDuration=(2.1+Math.random()*1.3)+'s';b.onanimationend=()=>b.remove();a.appendChild(b)},500)}
+function gBub(){const a=rnd(2,15),b=rnd(2,9),add=Math.random()<.6;const x=add?a+b:a+b,y=add?b:b;const q=add?`${a} + ${b}`:`${a+b} ${M} ${b}`,ans=add?a+b:a;
+  const set=new Set([ans]);while(set.size<6)set.add(Math.max(1,ans+rnd(-6,6)));
+  $('#gq').innerHTML=`<div class="big">${q} = ?</div>`;$('#ar').innerHTML=shuf([...set]).map((n,i)=>`<button class="bub" data-bub="${n===ans?1:0}" style="left:${(i%3)*32+3}%;top:${Math.floor(i/3)*46+6}%;animation-delay:${-i*.4}s">${n}</button>`).join('')}
+function gFast(){const q=mental();const o=new Set([q.a]);while(o.size<3)o.add(Math.max(0,q.a+pick([-10,-1,1,10,2,-2])));
+  $('#gq').innerHTML=`<div class="big">${q.q.replace(' = ?','')}</div>`;$('#ar').innerHTML=`<div class="opts">${shuf([...o]).map(n=>`<button class="opt" data-fast="${n===q.a?1:0}">${n}</button>`).join('')}</div>`}
+function endGame(){if(!GM)return;const{id,score}=GM;stopGame();const gm=Math.min(10,Math.floor(score/3));S.gems+=gm;const had=S.hi[id]!==undefined;const rec=score>(S.hi[id]||0);if(rec){S.hi[id]=score;if(had)S.gems+=3}S.miniMax=Math.max(S.miniMax||0,score);checkAch();save();
+  $('#play').innerHTML=`<div class="phd"></div><div class="pbody res"><div style="font-size:70px">${MG.find(m=>m[0]===id)[1]}</div><h1>${T('Laiks beidzies!','Время вышло!')}</h1><div class="big">${score}</div><div class="gain"><div>${G('+'+gm)}</div>${rec&&had?`<div>🏆 ${T('Rekords! +3','Рекорд! +3')} 💎</div>`:''}</div><button class="btn y" id="endok">${T('Gatavs','Готово')}</button></div>`;sWin();if(rec)confetti()}
+
+/* ---------- extras: duel with mom ---------- */
+function startDuel(){stopGame();P={kind:'duel'};$('#play').classList.add('on');document.body.style.overflow='hidden';GM={duel:1,a:0,b:0,lockA:0,lockB:0};
+  $('#play').innerHTML=`<div class="duel"><div class="half mom" id="hm"></div><div class="mid"><button class="x" id="quit" aria-label="Iziet">✕</button><div class="track"><span id="ra">👩</span><span id="rb">${esc(S.face)}</span><i>🏁</i></div></div><div class="half kid" id="hk"></div></div>`;dq('m');dq('k')}
+function dq(who){let q,a;
+  if(who==='m'){const k=rnd(0,2);if(k===0){const x=rnd(23,68),y=rnd(17,31);q=`${x} + ${y}`;a=x+y}else if(k===1){const x=rnd(52,97),y=rnd(18,49);q=`${x} ${M} ${y}`;a=x-y}else{const x=rnd(3,9),y=rnd(4,9);q=`${x} × ${y}`;a=x*y}}
+  else{const k=rnd(0,2);if(k===0){const x=rnd(2,9),y=rnd(2,9);q=`${x} + ${y}`;a=x+y}else if(k===1){const x=rnd(10,19),y=rnd(2,9);q=`${x} ${M} ${y}`;a=x-y}else{const x=rnd(1,8)*10,y=rnd(1,9);q=`${x} + ${y}`;a=x+y}}
+  const o=new Set([a]);while(o.size<3)o.add(Math.max(0,a+pick([-10,-2,-1,1,2,10])));
+  const el=$(who==='m'?'#hm':'#hk');el.innerHTML=`<div class="dsc">${who==='m'?T('Mamma','Мама'):esc(S.nick||'Es')} · ${who==='m'?GM.a:GM.b}/10</div><div class="big">${q}</div><div class="opts">${shuf([...o]).map(n=>`<button class="opt" data-duel="${who}" data-ok="${n===a?1:0}">${n}</button>`).join('')}</div>`}
+function duelHit(who,ok,btn){if(!GM||!GM.duel)return;const L=who==='m'?'lockA':'lockB';if(GM[L])return;
+  if(ok){if(who==='m')GM.a++;else GM.b++;beep(who==='m'?520:780,.1,'triangle');$('#ra').style.left=GM.a*8.5+'%';$('#rb').style.left=GM.b*8.5+'%';
+    if(GM.a>=10||GM.b>=10)return duelEnd(GM.b>=10);dq(who)}
+  else{btn.classList.add('bad');sBad();GM[L]=1;setTimeout(()=>{if(GM)GM[L]=0},1000)}}
+function duelEnd(kid){const first=S.duelDay!==today();S.duelDay=today();const gm=first?(kid?5:2):0;S.gems+=gm;if(kid)S.duelWins=(S.duelWins||0)+1;GM=null;checkAch();save();
+  $('#play').innerHTML=`<div class="phd"></div><div class="pbody res"><div style="font-size:80px">${kid?'🏆':'👩'}</div><h1>${kid?T('Tu uzvarēji mammu!','Ты победила маму!'):T('Šoreiz uzvarēja mamma!','В этот раз победила мама!')}</h1>${gm?`<div class="gain"><div>${G('+'+gm)}</div></div>`:`<div class="small">${T('Kristāli par dueli: vienreiz dienā','Кристаллы за дуэль: раз в день')}</div>`}<button class="btn" id="duelagain">${T('Vēlreiz!','Ещё раз!')}</button><button class="btn y" id="endok">${T('Gatavs','Готово')}</button></div>`;sWin();if(kid)confetti()}
+
+/* ---------- extras: games tab ---------- */
+function renderGames(){let h=`<div class="pane"><h2 class="sec">${T('Mini-spēles','Мини-игры')}</h2><div class="card"><div class="tix">🎟️ ${S.tickets} <span class="small">${T('biļetes','билетов')}</span></div><div class="small">${T('Biļeti dabū par katru nodarbību ar zvaigzni. Spēle ilgst 30 sekundes, balva – kristāli.','Билет за каждый урок со звездой. Игра 30 секунд, награда – кристаллы.')}</div><div class="grid" style="margin-top:10px">${MG.map(m=>`<button class="item" data-game="${m[0]}" ${S.tickets?'':'disabled'}><span class="e">${m[1]}</span>${T(m[2],m[3])}<span class="small">🏆 ${S.hi[m[0]]||0}</span></button>`).join('')}</div></div>
+  <div class="card"><h2>🤺 ${T('Duelis ar mammu','Дуэль с мамой')}</h2><div class="small">${T('Viens telefons, divi spēlētāji: mamma no augšas, tu no apakšas. Kurš pirmais atrisina 10 piemērus? Mammai ir grūtāki!','Один телефон, двое: мама сверху, ты снизу. Кто первый решит 10 примеров? У мамы примеры сложнее!')}</div><button class="btn" id="duel" style="width:100%;margin-top:10px">${T('Sākt dueli!','Начать дуэль!')}</button></div>
+  <h2 class="sec">${T('Uzlīmju albums','Альбом наклеек')}</h2>${ALB.map(a=>{const got=a.s.filter((_,i)=>S.stk[a.id+i]).length;return `<div class="card"><h3>${T(a.lv,a.ru)} · ${got}/${a.s.length}</h3><div class="alb">${a.s.map((x,i)=>{const n=S.stk[a.id+i];return `<div class="stk r${n?x[2]:0} ${n?'':'no'}"><span class="e">${n?x[0]:'❔'}</span><b>${n?esc(x[1]):'???'}</b>${n>1?`<span class="small">x${n}</span>`:''}</div>`}).join('')}</div></div>`}).join('')}
+  <div class="small" style="color:#fff;padding:0 4px">${T('Uzlīmes krīt par nodarbībām ar zvaigznēm. Pilna kolekcija = +30 💎','Наклейки выпадают за уроки со звёздами. Полная коллекция = +30 💎')}</div></div>`;
+  $('#v-games').innerHTML=h}
+
 /* ---------- nav & events ---------- */
 function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));cur=v;renderView();scrollTo(0,0)}
 let cur='map';
-function renderView(){renderTop();({map:renderMap,pet:renderPet,shop:renderShop,me:renderMe,parent:renderParent})[cur]()}
+function renderView(){renderTop();({map:renderMap,games:renderGames,pet:renderPet,shop:renderShop,me:renderMe,parent:renderParent})[cur]()}
 function renderAll(){renderView()}
-document.addEventListener('click',e=>{const t=e.target.closest('button,[data-close]');if(!t)return;const d=t.dataset;
+document.addEventListener('click',e=>{const pt=e.target.closest('[data-petsay]');if(pt){if(!speak(pt.dataset.petsay,'lv')){beep(700,.08,'triangle');setTimeout(()=>beep(950,.1,'triangle'),90)}pt.animate&&pt.animate([{transform:'scale(1)'},{transform:'scale(1.2) rotate(-6deg)'},{transform:'scale(1)'}],{duration:400});return}
+  const t=e.target.closest('button,[data-close]');if(!t)return;const d=t.dataset;
   if(t.closest('#nav')&&d.v)return show(d.v);
   if(d.close!==undefined&&t.matches('[data-close]'))return close();
   if(t.id==='quit')return modal(`<h2>${T('Iziet no nodarbības?','Выйти из урока?')}</h2><div class="small">${T('Progress šajā nodarbībā netiks saglabāts.','Прогресс урока не сохранится.')}</div><button class="btn r" id="quitok">${T('Iziet','Выйти')}</button><button class="btn w" data-close>${T('Turpināt','Продолжить')}</button>`);
@@ -723,6 +867,21 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-clo
   if(d.boss)return startBoss(d.boss);
   if(t.id==='warm')return startWarm();
   if(t.id==='chest')return openChest();
+  if(t.id==='spin')return spin();
+  if(d.game)return startGame(d.game);
+  if(d.g&&GM){if(d.g==='star'){GM.score++;beep(880,.06,'triangle')}else{GM.score=Math.max(0,GM.score-2);sBad()}t.remove();$('#gs').textContent=GM.score;return}
+  if(d.bub!==undefined&&GM){if(d.bub==='1'){GM.score++;sOk();$('#gs').textContent=GM.score;gBub()}else{t.classList.add('bad');sBad()}return}
+  if(d.fast!==undefined&&GM){if(d.fast==='1'){GM.score++;beep(880,.06,'triangle');$('#gs').textContent=GM.score;gFast()}else{t.classList.add('bad');sBad()}return}
+  if(t.id==='duel'||t.id==='duelagain')return startDuel();
+  if(d.duel)return duelHit(d.duel,d.ok==='1',t);
+  if(d.room){const r=ROOM.find(x=>x[0]===d.room);if(S.gems<r[3])return toast('💎',`Vajag vēl ${r[3]-S.gems} kristālus`,'');S.gems-=r[3];S.room.push(r[0]);save();sWin();toast(r[1],'Istabā jauna lieta!','Новая вещь в комнате!');return renderAll()}
+  if(d.evbuy)return evBuy(d.evbuy);
+  if(d.tdone){const tk=S.parent.tasks.find(x=>x.id===d.tdone);if(tk&&!taskState(tk)){S.tlog.push({id:'l'+Date.now(),tid:tk.id,e:tk.e,n:tk.n,c:tk.c,d:today(),s:'wait'});save();sWin();toast('📨','Mamma pārbaudīs!','Мама проверит!')}return renderAll()}
+  if(d.tok||d.tno){const x=S.tlog.find(y=>y.id===(d.tok||d.tno));if(x&&x.s==='wait'){if(d.tok){x.s='ok';S.coins+=x.c;S.earned+=x.c}else x.s='no';checkAch();save()}return renderAll()}
+  if(t.id==='tadd'){saveTasks();S.parent.tasks.push({id:'t'+Date.now(),e:'⭐',n:'Jauns uzdevums',c:10,daily:0});save();return renderParent()}
+  if(d.tdel){saveTasks();S.parent.tasks=S.parent.tasks.filter(x=>x.id!==d.tdel);save();return renderParent()}
+  if(t.id==='tsave'){saveTasks();toast('✅','Сохранено','');return renderParent()}
+  if(t.id==='sndT'){S.snd=S.snd===false;save();return renderAll()}
   if(d.k)return key(d.k);
   if(d.o!==undefined&&P&&!P.lock)return check(+d.o);
   if(t.id==='say')return say(P.q.say);
@@ -743,7 +902,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-clo
   if(t.id==='radd'){saveRewards();S.parent.rewards.push({id:'r'+Date.now(),e:'🎁',n:'Новая награда',p:50});save();return renderParent()}
   if(d.del){saveRewards();S.parent.rewards=S.parent.rewards.filter(r=>r.id!==d.del);save();return renderParent()}
   if(t.id==='rsave'){saveRewards();toast('✅','Сохранено','');return renderParent()}
-  if(d.bonus){const n=+d.bonus;S.coins+=n;S.earned+=n;S.bonus.push({n,t:today()});checkAch();save();toast('🪙',`+${n} монет добавлено`,'');return renderAll()}
+  if(d.bonus){const n=+d.bonus;S.coins+=n;S.earned+=n;S.bonus.push({n,t:today(),w:d.why||''});checkAch();save();toast('🪙',`+${n} монет добавлено`,'');return renderAll()}
   if(t.id==='chpin'){pinStage='new';parentOK=false;pinBuf='';return renderParent()}
   if(t.id==='reset')return modal(`<h2>Сбросить весь прогресс?</h2><div class="small">Монеты, кристаллы, питомец, уроки и достижения обнулятся. Награды и PIN останутся.</div><button class="btn r" id="resetok">Да, сбросить</button><button class="btn w" data-close>Отмена</button>`);
   if(t.id==='resetok'){const par=S.parent;S=DEF();S.parent=par;save();close();renderMap.did=0;return renderAll()}
